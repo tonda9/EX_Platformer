@@ -30,6 +30,7 @@ public class GameplayCore {
         listEnemyEntit = new ArrayList<>();
         hrac = new Hrac(shape, 500,500,50,50, world, WORLDSIZE, camera, movement);
         enemySpawn();
+
     }
 
     public void doIT(){
