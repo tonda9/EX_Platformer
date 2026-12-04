@@ -39,7 +39,7 @@ public class Entity {
     int playerGridPositionX;
     int playerGridPositionY;
     public int hp;
-    public boolean canPlay = true;
+    public boolean canPlay = false;
 
 
 
@@ -156,6 +156,7 @@ public class Entity {
             positionX = targetX;
             positionY = targetY;
             moving = false;
+            canPlay = false;
             return;
         }
         float step =  speed* Gdx.graphics.getDeltaTime();

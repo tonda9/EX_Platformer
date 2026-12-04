@@ -13,7 +13,7 @@ public class Enemy extends Entity {
         this.hrac = hrac;
         speed = 150;
         MAXmuvement = 2;
-        pohyb();
+       // pohyb();
         canPlay = true;
 
     }
@@ -38,6 +38,8 @@ public class Enemy extends Entity {
         if (movement.map.get(str) != null){
             targetGridX--;
             targetGridY--;
+            str.y--;
+            str.x--;
         }
         int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, targetGridX, targetGridY, false);
         if (celkova_vzdalenost <= MAXmuvement && canPlay){
@@ -47,12 +49,20 @@ public class Enemy extends Entity {
             moving = true;
             movement.map.put(str, this);
             System.out.println("idl snad ne nul"+ movement.map.get(str));
-            canPlay = false;
+
         }else if (canPlay){
+            System.out.println("DSAD");
             targetX = Math.abs(MAXmuvement - targetGridX)* squere_sirka + squere_sirka /2;
             targetY = (targetGridY - MAXmuvement) * squere_vyska + squere_vyska / 2f;
+            str.x = (int) targetX / squere_sirka;
+            str.y = (int) (targetY / squere_vyska);
+
             moving = true;
-            canPlay = false;
+            movement.map.put(str, this);
+            movement.map.put(str1, null);
+            System.out.println("na str1 je "+ str1);
+            System.out.println("a to je na " + str1.x +  str1.y);
+
         }
     }
 }

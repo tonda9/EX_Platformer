@@ -57,7 +57,6 @@ class Str {
         Str str = (Str) o;
         return x == str.x && y == str.y;
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(x, y);

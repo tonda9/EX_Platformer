@@ -7,6 +7,9 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
+import com.badlogic.gdx.utils.IntIntMap;
+
+import java.util.HashMap;
 
 public class Hrac extends Entity{
 
@@ -65,26 +68,22 @@ public class Hrac extends Entity{
         str1.y = gridY;
         System.out.println(movement.map.get(str1));
         if (movement.map.get(str1) != null){
-
-            gridX --;
-            gridY--;
-            str1.x--;
-            str1.y--;
+            return;
         }
+
         movement.map.put(str, null);
         Vector3 mouse = new Vector3(
             (gridX * squere_sirka + squere_sirka /2f) ,
             gridY * squere_vyska + squere_vyska / 2f,
             0
         );
-
         movement.map.put(str1, this);
         int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, gridX, gridY, true);
         if (celkova_vzdalenost <= MAXmuvement && canPlay){
             targetX = mouse.x;
             targetY = mouse.y;
             moving = true;
-           //canPlay = false;
+
         }
     }
 
