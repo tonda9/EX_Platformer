@@ -86,8 +86,6 @@ public class Hrac extends Entity{
             moving = true;
            //canPlay = false;
         }
-
-
     }
 
 }
