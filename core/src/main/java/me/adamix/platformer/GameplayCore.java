@@ -34,20 +34,30 @@ public class GameplayCore {
     }
 
     public void doIT(){
+        int idk = 0;
+        hrac.doIt();
+
         if (!hrac.canPlay){
-            listEnemyEntit.forEach(entity -> {
+            for (int i = 0; i < listEnemyEntit.size(); i++) {
+                Entity entity = listEnemyEntit.get(i);
                 entity.canPlay = true;
-            });
+            }
+
+        }
+        for (int i = 0; i < listEnemyEntit.size(); i++) {
+            Entity entity = listEnemyEntit.get(i);
+            if (!entity.canPlay) idk++;
+        }
+        if (idk == listEnemyEntit.size()){
             hrac.canPlay = true;
         }
-        hrac.doIt();
         listEnemyEntit.forEach(Entity::doIt);
 
     }
 
     public void enemySpawn(){
-        int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka));
-        int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska));
+        int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka)+ movement.squere_sirka / 2);
+        int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska)+ movement.squere_vyska / 2);
        Enemy enemy = new Enemy(shape, GridX,GridY,50,50, world, WORLDSIZE, camera, movement, hrac);
        listEnemyEntit.add(enemy);
     }

@@ -148,7 +148,7 @@ public class Entity {
         drawCtverec();
         //gravitaceIg();
        // zmacknutiMysi();
-      // animaceMovementu();
+      animaceMovementu();
     }
 
     public void animaceMovementu(){
@@ -194,27 +194,47 @@ public class Entity {
 
          */
 
-        ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, gridX, gridY);
+        ;
+        if (!canPlay) return;
 
-            Str str = cesta.get(POmocPLSnezvladamTo);
-            targetX = str.x * squere_sirka + squere_sirka / 2f;
-            targetY = str.y * squere_vyska + squere_vyska / 2f;
-            if (POmocPLSnezvladamTo < cesta.size()){
+        ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, gridX, gridY);
+            if (cesta.size() <= 1){
+                canPlay = false;
+                return;
+            }
+            if (cesta.size() <= MAXmuvement){
+                cesta.removeLast();
+                Str str = cesta.getLast();targetX = str.x * squere_sirka + squere_sirka / 2f;
+                targetY = str.y * squere_vyska + squere_vyska / 2f;
+
+            }else {
+                Str str = cesta.get(MAXmuvement);
+                targetX = str.x * squere_sirka + squere_sirka / 2f;
+                targetY = str.y * squere_vyska + squere_vyska / 2f;
+            }
+            //ty 2 if dole jsou zbytecne takze smazat kdyby se lagovala hra 01000111 01100111
+            if (POmocPLSnezvladamTo < cesta.size() -1){
                 POmocPLSnezvladamTo ++;
             }else {
                 POmocPLSnezvladamTo = 0;
             }
+            moving = true;
             animaceMovementu();
-
     }
 
     public ArrayList<Str> A(int ActualgridX,int ActualGridY, int targetGridX, int targetGridy){
-        int g = 1;
+
         ArrayList<Str> finalSouradnice = new ArrayList<>();
         ArrayList<Str> visited = new ArrayList<>();
         HashMap<Str, Integer> mapa = new HashMap<>();
+        Str start = new Str();
+        start.x = ActualgridX;
+        start.y = ActualGridY;
+        mapa.put(start, 0);
+        Str previos = start;
 
-        åwhile (ActualgridX != targetGridX || ActualGridY != targetGridy){
+
+        while (ActualgridX != targetGridX || ActualGridY != targetGridy){
         ArrayList<Integer> ceny = new ArrayList<>();
         ArrayList<Str> pozice = new ArrayList<>();
         int[][] smery = { {0,1}, {1,0}, {0,-1}, {-1,0}};
@@ -226,9 +246,9 @@ public class Entity {
             if (movement.map.containsKey(str)){
                 if (!visited.contains(str)) {
                     if (movement.map.get(str) == null) {
-                        ceny.add(hCalculate(str.x, str.y, targetGridX, targetGridy) + g);
+                        ceny.add(hCalculate(str.x, str.y, targetGridX, targetGridy) + mapa.get(previos) +1);
                         pozice.add(str);
-
+                        mapa.put(str, mapa.get(previos) +1);
                     }
                 }
             }
@@ -243,13 +263,13 @@ public class Entity {
             if (pozice.isEmpty()) {
                 return new ArrayList<>();
             }
-        g ++;
+
         finalSouradnice.add(pozice.get(index ));
         visited.add(pozice.get(index));
-        mapa.remove(pozice.get(index));
 
-        ActualgridX = pozice.get(index ).x;
-        ActualGridY = pozice.get(index ).y;
+        ActualgridX = pozice.get(index).x;
+        ActualGridY = pozice.get(index).y;
+        previos = pozice.get(index);
         }
         return finalSouradnice;
     }

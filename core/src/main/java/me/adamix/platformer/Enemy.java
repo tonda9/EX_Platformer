@@ -14,16 +14,16 @@ public class Enemy extends Entity {
         speed = 150;
         MAXmuvement = 2;
        // pohyb();
-       // canPlay = true;
+       canPlay = false;
 
     }
     @Override
     public void doIt() {
         aktualizacePozice();
-        pohyb(hrac.playerGridPositionX, hrac.playerGridPositionY);
+        pohyb(hrac.playerGridPositionX , hrac.playerGridPositionY);
         drawCtverec();
         //gravitaceIg();
-        //animaceMovementu();
+        animaceMovementu();
     }
 
     /*

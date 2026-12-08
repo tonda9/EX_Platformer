@@ -16,6 +16,7 @@ public class Hrac extends Entity{
     public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         MAXmuvement = 4;
+        canPlay = true;
     }
     void zmacknutiMysi(){
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
