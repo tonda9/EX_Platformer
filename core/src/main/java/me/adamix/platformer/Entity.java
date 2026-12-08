@@ -9,6 +9,10 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.*;
 
+import java.awt.image.AreaAveragingScaleFilter;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class Entity {
     public float positionX;
     public float positionY;
@@ -22,6 +26,7 @@ public class Entity {
     public float targetY;
     public boolean moving = false;
     public int speed = 300;
+    public int POmocPLSnezvladamTo = 0;
 
    // public boolean isOnGround;
     //public boolean necoNaPravo;
@@ -143,16 +148,16 @@ public class Entity {
         drawCtverec();
         //gravitaceIg();
        // zmacknutiMysi();
-        animaceMovementu();
+      // animaceMovementu();
     }
 
     public void animaceMovementu(){
-        if (!moving) return;
+       if (!moving) return;
         float dx = targetX - positionX;
         float dy = targetY - positionY;
 
         float distance = (float) Math.sqrt(dx * dx + dy * dy);
-        if (distance < 2) {
+        if (distance <= 1) {
             positionX = targetX;
             positionY = targetY;
             moving = false;
@@ -164,6 +169,7 @@ public class Entity {
         positionX += dx / distance * step;
         positionY += dy / distance * step;
     }
+
 
     public void pohyb(int gridX, int gridY) {
         /*if (Gdx.input.isKeyPressed(Input.Keys.D) && !necoNaPravo&& !test) {
@@ -185,18 +191,73 @@ public class Entity {
 
             body.setLinearVelocity(body.getLinearVelocity().x, 40);
         }
-        */
-        Vector3 mouse = new Vector3(
-            (gridX * squere_sirka + squere_sirka /2f) ,
-            gridY * squere_vyska + squere_vyska / 2f,
-            0
-        );
-       int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, gridX, gridY, true);
-        if (celkova_vzdalenost <= MAXmuvement ){
-            targetX = mouse.x;
-            targetY = mouse.y;
-            moving = true;
+
+         */
+
+        ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, gridX, gridY);
+
+            Str str = cesta.get(POmocPLSnezvladamTo);
+            targetX = str.x * squere_sirka + squere_sirka / 2f;
+            targetY = str.y * squere_vyska + squere_vyska / 2f;
+            if (POmocPLSnezvladamTo < cesta.size()){
+                POmocPLSnezvladamTo ++;
+            }else {
+                POmocPLSnezvladamTo = 0;
+            }
+            animaceMovementu();
+
+    }
+
+    public ArrayList<Str> A(int ActualgridX,int ActualGridY, int targetGridX, int targetGridy){
+        int g = 1;
+        ArrayList<Str> finalSouradnice = new ArrayList<>();
+        ArrayList<Str> visited = new ArrayList<>();
+        HashMap<Str, Integer> mapa = new HashMap<>();
+
+        åwhile (ActualgridX != targetGridX || ActualGridY != targetGridy){
+        ArrayList<Integer> ceny = new ArrayList<>();
+        ArrayList<Str> pozice = new ArrayList<>();
+        int[][] smery = { {0,1}, {1,0}, {0,-1}, {-1,0}};
+
+        for (int[] ints : smery) {
+            Str str = new Str();
+            str.x = ActualgridX + ints[0];
+            str.y = ActualGridY + ints[1];
+            if (movement.map.containsKey(str)){
+                if (!visited.contains(str)) {
+                    if (movement.map.get(str) == null) {
+                        ceny.add(hCalculate(str.x, str.y, targetGridX, targetGridy) + g);
+                        pozice.add(str);
+
+                    }
+                }
+            }
         }
+        int index = 0;
+
+        for (int i = 1; i < ceny.size(); i++) {
+            if (ceny.get(index) > ceny.get(i)) {
+                    index = i;
+            }
+        }
+            if (pozice.isEmpty()) {
+                return new ArrayList<>();
+            }
+        g ++;
+        finalSouradnice.add(pozice.get(index ));
+        visited.add(pozice.get(index));
+        mapa.remove(pozice.get(index));
+
+        ActualgridX = pozice.get(index ).x;
+        ActualGridY = pozice.get(index ).y;
+        }
+        return finalSouradnice;
+    }
+
+    public int hCalculate(int ActualgridX,int ActualGridY, int targetGridX, int targetGridy){
+        int dx = Math.abs(ActualgridX - targetGridX) ;
+        int dy = Math.abs(ActualGridY - targetGridy);
+        return dx + dy;
     }
 
     /*private void clampToScreen() {

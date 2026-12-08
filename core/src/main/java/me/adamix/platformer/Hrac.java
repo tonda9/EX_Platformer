@@ -13,8 +13,6 @@ import java.util.HashMap;
 
 public class Hrac extends Entity{
 
-
-
     public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         MAXmuvement = 4;
@@ -27,7 +25,6 @@ public class Hrac extends Entity{
             int gridY = mouseY / squere_vyska;
             if (!moving) {
                 pohyb(gridX, gridY);
-
             }
         }
     }
@@ -83,7 +80,6 @@ public class Hrac extends Entity{
             targetX = mouse.x;
             targetY = mouse.y;
             moving = true;
-
         }
     }
 
