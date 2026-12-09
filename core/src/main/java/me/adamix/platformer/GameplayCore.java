@@ -16,6 +16,7 @@ public class GameplayCore {
     public ShapeRenderer shape;
     public Hrac hrac;
     ArrayList<Entity> listEnemyEntit;
+    public boolean alreadyGet = false;
 
     public GameplayCore(ShapeRenderer shape,Movement movement, World world, Camera camera, int WORLDSIZE){
      this.movement = movement;
@@ -35,22 +36,30 @@ public class GameplayCore {
 
     public void doIT(){
         int idk = 0;
-        hrac.doIt();
 
-        if (!hrac.canPlay){
+        if (!hrac.canPlay && !alreadyGet ){
             for (int i = 0; i < listEnemyEntit.size(); i++) {
                 Entity entity = listEnemyEntit.get(i);
                 entity.canPlay = true;
-            }
 
+            }
+            alreadyGet = true;
         }
+
         for (int i = 0; i < listEnemyEntit.size(); i++) {
             Entity entity = listEnemyEntit.get(i);
             if (!entity.canPlay) idk++;
+            System.out.println("can play = " + entity.canPlay);
+
         }
-        if (idk == listEnemyEntit.size()){
+
+
+        if (idk == listEnemyEntit.size()&& alreadyGet){
+            System.out.println("sahdjkhdajhd");
             hrac.canPlay = true;
+            alreadyGet = false;
         }
+        hrac.doIt();
         listEnemyEntit.forEach(Entity::doIt);
 
     }

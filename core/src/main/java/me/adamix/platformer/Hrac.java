@@ -56,7 +56,7 @@ public class Hrac extends Entity{
         }
     }
 
-    @Override
+
     public void pohyb(int gridX, int gridY) {
         Str str = new Str();
         str.x = playerGridPositionX;

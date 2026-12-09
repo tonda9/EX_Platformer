@@ -35,7 +35,6 @@ public class Movement {
         }
     }
 
-
     public int zjisteniVzdalenosti(float positionX, float posotionY, float targetX, float targetY, boolean vypis){
         float dX = positionX - targetX;
         float dY = posotionY - targetY;
