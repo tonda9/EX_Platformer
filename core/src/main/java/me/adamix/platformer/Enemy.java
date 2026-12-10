@@ -26,6 +26,7 @@ public class Enemy extends Entity {
         drawCtverec();
         //gravitaceIg();
         animaceMovementu();
+        attack(hrac.playerGridPositionX, hrac.playerGridPositionY);
     }
 
     public void pohyb() {
@@ -36,13 +37,14 @@ public class Enemy extends Entity {
 
         ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY);
         if (cesta.size() <= 1) {
-            canPlay = false;
+            //canPlay = false;
+            attack(hrac.playerGridPositionX, hrac.playerGridPositionY);
             return;
         }
         if (cesta.size() <= MAXmuvement && !moving) {
             cesta.removeLast();
             Str str = cesta.getLast();
-            System.out.println("ds");
+           // System.out.println("ds");
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
@@ -64,9 +66,7 @@ public class Enemy extends Entity {
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
        movement.map.put(str, null);
-       animaceMovementu();
     }
-
 
     public ArrayList<Str> A(int ActualgridX, int ActualGridY, int targetGridX, int targetGridy) {
 
@@ -78,7 +78,6 @@ public class Enemy extends Entity {
         start.y = ActualGridY;
         mapa.put(start, 0);
         Str previos = start;
-
 
         while (ActualgridX != targetGridX || ActualGridY != targetGridy) {
             ArrayList<Integer> ceny = new ArrayList<>();
@@ -119,5 +118,7 @@ public class Enemy extends Entity {
         }
         return finalSouradnice;
     }
+
+
 }
 

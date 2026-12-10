@@ -48,7 +48,6 @@ public class Entity {
     public boolean canPlay = false;
 
 
-
     public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
         this.shape = shape;
         this.vyska = vyska;
@@ -213,4 +212,9 @@ public class Entity {
     }
     */
 
+    public void attack(int targetGridX, int targetGridY){
+        int vzdalenostostOdHrace = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, targetGridX, targetGridY, false);
+        System.out.println("vzdalenost je "+vzdalenostostOdHrace);
+        canPlay = false;
+    }
 }
