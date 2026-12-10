@@ -15,7 +15,7 @@ public class Hrac extends Entity{
 
     public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
-        MAXmuvement = 4;
+        MAXmuvement = 3;
         canPlay = true;
     }
     void zmacknutiMysi(){
@@ -38,6 +38,7 @@ public class Hrac extends Entity{
         //gravitaceIg();
         zmacknutiMysi();
         animaceMovementu();
+        System.out.println("hracovy hp  "+ hp);
     }
 
     void zvyrazneniCtvercu(){
@@ -49,7 +50,7 @@ public class Hrac extends Entity{
             shapeRenderer.end();
             if (movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, str.x,  str.y, false) <= MAXmuvement && !moving){
                 shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-                shapeRenderer.setColor(0.65f, 0.35f, 0.95f, 0.35f);
+                shapeRenderer.setColor(0.65f, 0.35f, 0.95f, 0.05f);
                 shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
                 shapeRenderer.end();
             }

@@ -10,6 +10,8 @@ import java.util.HashMap;
 
 public class Enemy extends Entity {
     public Hrac hrac;
+    public int damage = 2;
+    public int attackRange = 1;
 
     public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement, Hrac hrac) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
@@ -26,7 +28,7 @@ public class Enemy extends Entity {
         drawCtverec();
         //gravitaceIg();
         animaceMovementu();
-        attack(hrac.playerGridPositionX, hrac.playerGridPositionY);
+        attack(attackRange, damage);
     }
 
     public void pohyb() {
@@ -37,8 +39,9 @@ public class Enemy extends Entity {
 
         ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY);
         if (cesta.size() <= 1) {
-            //canPlay = false;
-            attack(hrac.playerGridPositionX, hrac.playerGridPositionY);
+            canPlay = false;
+            finishMove = true;
+           // attack(attackRange, damage);
             return;
         }
         if (cesta.size() <= MAXmuvement && !moving) {
@@ -66,6 +69,7 @@ public class Enemy extends Entity {
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
        movement.map.put(str, null);
+
     }
 
     public ArrayList<Str> A(int ActualgridX, int ActualGridY, int targetGridX, int targetGridy) {
@@ -119,6 +123,31 @@ public class Enemy extends Entity {
         return finalSouradnice;
     }
 
+    public void attack(int vzdalenostProAttack, int dammage){
+        if (finishMove) {
+            int vzdalenostostOdHrace = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY, false);
+            System.out.println("vzdalenost je " + vzdalenostostOdHrace);
+            finishMove = false;
+            if (vzdalenostostOdHrace == vzdalenostProAttack) {
+                hrac.hp -= dammage;
+                finishMove = false;
+                 int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+                for (int[] ints : smery) {
+                    Str str = new Str();
+                    str.x = playerGridPositionX +ints[0];
+                    str.y = playerGridPositionY+ ints[1];;
+                    if (movement.map.get(str) != null) {
+                        if (movement.map.get(str).equals(hrac)) {
+                            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+                            shapeRenderer.setColor(0.99f, 0.0f, 0.0f, 1f);
+                            shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
+                            shapeRenderer.end();
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 }
 

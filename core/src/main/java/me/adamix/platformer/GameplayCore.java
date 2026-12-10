@@ -17,6 +17,7 @@ public class GameplayCore {
     public Hrac hrac;
     ArrayList<Entity> listEnemyEntit;
     public boolean alreadyGet = false;
+    public boolean gameEnd = false;
 
     public GameplayCore(ShapeRenderer shape,Movement movement, World world, Camera camera, int WORLDSIZE){
      this.movement = movement;
@@ -34,9 +35,8 @@ public class GameplayCore {
 
     }
 
-    public void doIT(){
+    public void turn(){
         int idk = 0;
-
         if (!hrac.canPlay && !alreadyGet ){
             for (int i = 0; i < listEnemyEntit.size(); i++) {
                 Entity entity = listEnemyEntit.get(i);
@@ -45,22 +45,30 @@ public class GameplayCore {
             }
             alreadyGet = true;
         }
-
         for (int i = 0; i < listEnemyEntit.size(); i++) {
             Entity entity = listEnemyEntit.get(i);
             if (!entity.canPlay) idk++;
             //System.out.println("can play = " + entity.canPlay);
 
         }
-
-
         if (idk == listEnemyEntit.size()&& alreadyGet){
-           // System.out.println("sahdjkhdajhd");
+            // System.out.println("sahdjkhdajhd");
             hrac.canPlay = true;
             alreadyGet = false;
         }
+    }
+
+    public void doIT(){
+       turn();
         hrac.doIt();
+        hpCheck();
+        if (listEnemyEntit.isEmpty()){
+            spawnNowWave();
+        }
         listEnemyEntit.forEach(Entity::doIt);
+    }
+
+    public void spawnNowWave(){
 
     }
 
@@ -69,5 +77,21 @@ public class GameplayCore {
         int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska)+ movement.squere_vyska / 2);
        Enemy enemy = new Enemy(shape, GridX,GridY,50,50, world, WORLDSIZE, camera, movement, hrac);
        listEnemyEntit.add(enemy);
+    }
+
+    public void hpCheck(){
+        if (hrac.hp <= 0){
+            gameEnd = true;
+        }
+        for (int i = 0; i < listEnemyEntit.size(); i++) {
+            Entity entity = listEnemyEntit.get(i);
+            if (entity.hp <= 0){
+                listEnemyEntit.remove(entity);
+                Str str = new Str();
+                str.x = entity.playerGridPositionX;
+                str.y = entity.playerGridPositionY;
+                movement.map.put(str, null);
+            }
+        }
     }
 }

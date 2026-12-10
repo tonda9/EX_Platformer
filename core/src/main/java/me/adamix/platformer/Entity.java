@@ -46,6 +46,7 @@ public class Entity {
     int playerGridPositionY;
     public int hp = 100;
     public boolean canPlay = false;
+    public boolean finishMove = false;
 
 
     public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
@@ -161,6 +162,7 @@ public class Entity {
             positionY = targetY;
             moving = false;
             canPlay = false;
+            finishMove = true;
             return;
         }
         float step =  speed* Gdx.graphics.getDeltaTime();
@@ -212,9 +214,5 @@ public class Entity {
     }
     */
 
-    public void attack(int targetGridX, int targetGridY){
-        int vzdalenostostOdHrace = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, targetGridX, targetGridY, false);
-        System.out.println("vzdalenost je "+vzdalenostostOdHrace);
-        canPlay = false;
-    }
+
 }
