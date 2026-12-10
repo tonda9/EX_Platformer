@@ -49,13 +49,13 @@ public class GameplayCore {
         for (int i = 0; i < listEnemyEntit.size(); i++) {
             Entity entity = listEnemyEntit.get(i);
             if (!entity.canPlay) idk++;
-            System.out.println("can play = " + entity.canPlay);
+            //System.out.println("can play = " + entity.canPlay);
 
         }
 
 
         if (idk == listEnemyEntit.size()&& alreadyGet){
-            System.out.println("sahdjkhdajhd");
+           // System.out.println("sahdjkhdajhd");
             hrac.canPlay = true;
             alreadyGet = false;
         }

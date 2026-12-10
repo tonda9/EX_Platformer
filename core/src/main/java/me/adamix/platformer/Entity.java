@@ -28,6 +28,7 @@ public class Entity {
     public int speed = 300;
     public int POmocPLSnezvladamTo = 0;
 
+
    // public boolean isOnGround;
     //public boolean necoNaPravo;
     //public boolean necoNaLevo;
@@ -43,7 +44,7 @@ public class Entity {
     Color color = new Color();
     int playerGridPositionX;
     int playerGridPositionY;
-    public int hp;
+    public int hp = 100;
     public boolean canPlay = false;
 
 
@@ -190,11 +191,6 @@ public class Entity {
 
             body.setLinearVelocity(body.getLinearVelocity().x, 40);
         }
-
-
-
-        ;
-
     }*/
 
     public int hCalculate(int ActualgridX,int ActualGridY, int targetGridX, int targetGridy){

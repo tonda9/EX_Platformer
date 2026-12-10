@@ -14,7 +14,6 @@ public class Movement {
     public HashMap<Str, Entity> map = new HashMap<>();
     public ArrayList<Str> listPoli = new ArrayList<>();
 
-
     public Movement(int WORLDSIZE){
         this.WORLDSIZE = WORLDSIZE;
         squere_sirka = Gdx.graphics.getWidth() / WORLDSIZE;
@@ -30,7 +29,6 @@ public class Movement {
                 str.y = (int) Math.floor(i/ squere_vyska);
                 listPoli.add(str);
                 map.put(str, null);
-
             }
         }
     }
@@ -40,7 +38,7 @@ public class Movement {
         float dY = posotionY - targetY;
         int vzdalenost = (int) Math.ceil(Math.sqrt(dX * dX + dY * dY));
         if (vypis) {
-            System.out.printf("vzdalenost je " + vzdalenost);
+            //System.out.printf("vzdalenost je " + vzdalenost);
         }
         return vzdalenost;
     }

@@ -11,15 +11,12 @@ import java.util.HashMap;
 public class Enemy extends Entity {
     public Hrac hrac;
 
-
     public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement, Hrac hrac) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         this.hrac = hrac;
         speed = 150;
-        MAXmuvement = 2;
-        // pohyb();
+        MAXmuvement = 3;
         canPlay = false;
-
     }
 
     @Override
@@ -30,7 +27,6 @@ public class Enemy extends Entity {
         //gravitaceIg();
         animaceMovementu();
     }
-
 
     public void pohyb() {
         if (!canPlay) {
@@ -43,16 +39,19 @@ public class Enemy extends Entity {
             canPlay = false;
             return;
         }
-        if (cesta.size() <= MAXmuvement) {
+        if (cesta.size() <= MAXmuvement && !moving) {
             cesta.removeLast();
             Str str = cesta.getLast();
+            System.out.println("ds");
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
-
-        } else {
-            Str str = cesta.get(MAXmuvement);
+            movement.map.put(str, this);
+        } else if (!moving){
+            System.out.println("uvu");
+            Str str = cesta.get(MAXmuvement -1);
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
+            movement.map.put(str, this);
         }
         //ty 2 if dole jsou zbytecne takze smazat kdyby se lagovala hra 01000111 01100111
         if (POmocPLSnezvladamTo < cesta.size() - 1) {
@@ -61,7 +60,11 @@ public class Enemy extends Entity {
             POmocPLSnezvladamTo = 0;
         }
         moving = true;
-        animaceMovementu();
+        Str str = new Str();
+        str.x = playerGridPositionX;
+        str.y = playerGridPositionY;
+       movement.map.put(str, null);
+       animaceMovementu();
     }
 
 
@@ -116,6 +119,5 @@ public class Enemy extends Entity {
         }
         return finalSouradnice;
     }
-
-
 }
+
