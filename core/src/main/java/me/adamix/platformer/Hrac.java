@@ -25,7 +25,8 @@ public class Hrac extends Entity{
     }
 
     public void creat(){
-        listSchopnosti.add(new Abilities(10, 1, false, 1));
+        listSchopnosti.add(new Abilities(100, 1, false, 1));
+
     }
 
      Str zmacknutiMysi(){
@@ -142,11 +143,12 @@ public class Hrac extends Entity{
             movement.map.put(str, null);
         }
     }
+
     // je lepsi davat moznost utocit u plosnych utoku i do boku a ma byt normalni utok schopen zasahnout jen do + a nebo je lepsi aby mohl zasahnout i [1,1] atd, idk vyresim pozdeji
     // zatim to bude jen do + ono to aby ale nemuselo byt tezke fixnout tam mi vlastne staci upravit vlastne cely szstem takze kaslu na to
     public void atack(Abilities active, Str Target){
         if (!finishMove) return;
-        if (active.plosnyDamage = true){
+        if (active.plosnyDamage){
             int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
             for (int[] ints : smery) {
                 Str str = new Str();
@@ -169,14 +171,12 @@ public class Hrac extends Entity{
             Entity entity = movement.map.get(Target);
             if (entity == null) {
                afterAttack();
-
                 active.cooldown = active.MaxCooldown;
                 return;
             }
             entity.hp -= active.damage;
             active.cooldown = active.MaxCooldown;
             afterAttack();
-
         }
     }
 
@@ -185,7 +185,6 @@ public class Hrac extends Entity{
         canPlay = false;
         activeAbilitie = null;
     }
-
 }
 
 
