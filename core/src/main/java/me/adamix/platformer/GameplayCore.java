@@ -51,14 +51,21 @@ public class GameplayCore {
             //System.out.println("can play = " + entity.canPlay);
 
         }
+        // zacatek noveho kola
         if (idk == listEnemyEntit.size()&& alreadyGet){
             // System.out.println("sahdjkhdajhd");
             hrac.canPlay = true;
+
             alreadyGet = false;
+            for (Abilities abilities : hrac.listSchopnosti) {
+                if (abilities.cooldown > 0 ){
+                    abilities.cooldown --;
+                }
+            }
         }
     }
 
-    public void doIT(){
+    public void doIt(){
        turn();
         hrac.doIt();
         hpCheck();
@@ -82,6 +89,7 @@ public class GameplayCore {
     public void hpCheck(){
         if (hrac.hp <= 0){
             gameEnd = true;
+
         }
         for (int i = 0; i < listEnemyEntit.size(); i++) {
             Entity entity = listEnemyEntit.get(i);

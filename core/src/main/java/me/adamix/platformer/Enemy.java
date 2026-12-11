@@ -28,6 +28,7 @@ public class Enemy extends Entity {
         drawCtverec();
         //gravitaceIg();
         animaceMovementu();
+        System.out.println("hp nepritele = " + hp);
         attack(attackRange, damage);
     }
 
@@ -41,19 +42,19 @@ public class Enemy extends Entity {
         if (cesta.size() <= 1) {
             canPlay = false;
             finishMove = true;
-           // attack(attackRange, damage);
+            // attack(attackRange, damage);
             return;
         }
         if (cesta.size() <= MAXmuvement && !moving) {
             cesta.removeLast();
             Str str = cesta.getLast();
-           // System.out.println("ds");
+            // System.out.println("ds");
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
-        } else if (!moving){
+        } else if (!moving) {
             System.out.println("uvu");
-            Str str = cesta.get(MAXmuvement -1);
+            Str str = cesta.get(MAXmuvement - 1);
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
@@ -68,7 +69,7 @@ public class Enemy extends Entity {
         Str str = new Str();
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
-       movement.map.put(str, null);
+        movement.map.put(str, null);
 
     }
 
@@ -123,31 +124,31 @@ public class Enemy extends Entity {
         return finalSouradnice;
     }
 
-    public void attack(int vzdalenostProAttack, int dammage){
+    public void attack(int vzdalenostProAttack, int dammage) {
         if (finishMove) {
             int vzdalenostostOdHrace = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY, false);
             System.out.println("vzdalenost je " + vzdalenostostOdHrace);
             finishMove = false;
+            canPlay = false;
             if (vzdalenostostOdHrace == vzdalenostProAttack) {
                 hrac.hp -= dammage;
-                finishMove = false;
-                 int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+                int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
                 for (int[] ints : smery) {
                     Str str = new Str();
-                    str.x = playerGridPositionX +ints[0];
-                    str.y = playerGridPositionY+ ints[1];;
+                    str.x = playerGridPositionX + ints[0];
+                    str.y = playerGridPositionY + ints[1];
                     if (movement.map.get(str) != null) {
                         if (movement.map.get(str).equals(hrac)) {
                             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
                             shapeRenderer.setColor(0.99f, 0.0f, 0.0f, 1f);
-                            shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
+                            shapeRenderer.rect(str.x * squere_sirka, str.y * squere_vyska, squere_sirka, squere_vyska);
                             shapeRenderer.end();
+
                         }
                     }
                 }
             }
         }
     }
-
 }
 
