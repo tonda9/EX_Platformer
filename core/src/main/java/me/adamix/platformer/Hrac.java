@@ -19,6 +19,7 @@ public class Hrac extends Entity{
         canPlay = true;
     }
     void zmacknutiMysi(){
+        if (!canPlay) return;
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             int mouseX = Gdx.input.getX();
             int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
@@ -54,6 +55,15 @@ public class Hrac extends Entity{
                 shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
                 shapeRenderer.end();
             }
+            if (movement.map.get(str) != null){
+                if (movement.map.get(str).equals(this)){
+                    shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+                    shapeRenderer.setColor(0f, 1f, 0f, 0.1f);
+                    shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
+                    shapeRenderer.end();
+                }
+            }
+
         }
     }
 
@@ -70,18 +80,20 @@ public class Hrac extends Entity{
             return;
         }
 
-        movement.map.put(str, null);
+
         Vector3 mouse = new Vector3(
             (gridX * squere_sirka + squere_sirka /2f) ,
             gridY * squere_vyska + squere_vyska / 2f,
             0
         );
-        movement.map.put(str1, this);
+
         int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, gridX, gridY, true);
         if (celkova_vzdalenost <= MAXmuvement && canPlay){
             targetX = mouse.x;
             targetY = mouse.y;
             moving = true;
+            movement.map.put(str1, this);
+            movement.map.put(str, null);
         }
     }
 

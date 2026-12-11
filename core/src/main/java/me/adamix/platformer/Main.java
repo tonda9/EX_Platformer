@@ -56,7 +56,6 @@ public class Main extends ApplicationAdapter {
       // zem.drawCSO();
        // map.draw();
         core.doIT();
-
         //colisionListener.respawn();
         world.step(1 / 60f, 6, 2);
     }
