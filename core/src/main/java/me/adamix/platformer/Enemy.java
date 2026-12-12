@@ -52,6 +52,7 @@ public class Enemy extends Entity {
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
+
         } else if (!moving) {
             System.out.println("uvu");
             Str str = cesta.get(MAXmuvement - 1);
@@ -65,12 +66,13 @@ public class Enemy extends Entity {
         } else {
             POmocPLSnezvladamTo = 0;
         }
-        moving = true;
+        if (!moving) {
         Str str = new Str();
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
         movement.map.put(str, null);
-
+        }
+        moving = true;
     }
 
     public ArrayList<Str> A(int ActualgridX, int ActualGridY, int targetGridX, int targetGridy) {
