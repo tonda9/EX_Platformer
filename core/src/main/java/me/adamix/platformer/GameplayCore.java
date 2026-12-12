@@ -18,30 +18,30 @@ public class GameplayCore {
     ArrayList<Entity> listEnemyEntit;
     public boolean alreadyGet = false;
     public boolean gameEnd = false;
+    public int waaaaght = 1;
+    public int mnozstviNepratel = 5;
 
-    public GameplayCore(ShapeRenderer shape,Movement movement, World world, Camera camera, int WORLDSIZE){
-     this.movement = movement;
-     this.world = world;
-     this.camera = camera;
-     this.WORLDSIZE = WORLDSIZE;
-     this.shape = shape;
-     create();
+    public GameplayCore(ShapeRenderer shape, Movement movement, World world, Camera camera, int WORLDSIZE) {
+        this.movement = movement;
+        this.world = world;
+        this.camera = camera;
+        this.WORLDSIZE = WORLDSIZE;
+        this.shape = shape;
+        create();
     }
 
-    private void create(){
-        listEnemyEntit = new ArrayList<>();
-        hrac = new Hrac(shape, 500,500,50,50, world, WORLDSIZE, camera, movement);
+    private void create() {
+         listEnemyEntit = new ArrayList<>();
+        hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement);
         enemySpawn();
-
     }
 
-    public void turn(){
+    public void turn() {
         int idk = 0;
-        if (!hrac.canPlay && !alreadyGet ){
+        if (!hrac.canPlay && !alreadyGet) {
             for (int i = 0; i < listEnemyEntit.size(); i++) {
                 Entity entity = listEnemyEntit.get(i);
                 entity.canPlay = true;
-
             }
             alreadyGet = true;
         }
@@ -52,48 +52,48 @@ public class GameplayCore {
 
         }
         // zacatek noveho kola
-        if (idk == listEnemyEntit.size()&& alreadyGet){
+        if (idk == listEnemyEntit.size() && alreadyGet) {
             // System.out.println("sahdjkhdajhd");
             hrac.canPlay = true;
-
             alreadyGet = false;
             for (Abilities abilities : hrac.listSchopnosti) {
-                if (abilities.cooldown > 0 ){
-                    abilities.cooldown --;
+                if (abilities.cooldown > 0) {
+                    abilities.cooldown--;
                 }
             }
         }
     }
 
-    public void doIt(){
-       turn();
-        hrac.doIt();
-        hpCheck();
-        if (listEnemyEntit.isEmpty()){
+    public void doIt() {
+        if (listEnemyEntit.isEmpty()) {
             spawnNowWave();
         }
+        turn();
+        hrac.doIt();
+        hpCheck();
         listEnemyEntit.forEach(Entity::doIt);
     }
 
-    public void spawnNowWave(){
-
+    public void spawnNowWave() {
+        spawnNowWave();
     }
 
-    public void enemySpawn(){
-        int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka)+ movement.squere_sirka / 2);
-        int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska)+ movement.squere_vyska / 2);
-       Enemy enemy = new Enemy(shape, GridX,GridY,50,50, world, WORLDSIZE, camera, movement, hrac);
-       listEnemyEntit.add(enemy);
+    public void enemySpawn() {
+        for (int i = 0; i < mnozstviNepratel; i++) {
+        int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka) + movement.squere_sirka / 2);
+        int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska) + movement.squere_vyska / 2);
+        Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
+        listEnemyEntit.add(enemy);
+        }
     }
 
-    public void hpCheck(){
-        if (hrac.hp <= 0){
+    public void hpCheck() {
+        if (hrac.hp <= 0) {
             gameEnd = true;
-
         }
         for (int i = 0; i < listEnemyEntit.size(); i++) {
             Entity entity = listEnemyEntit.get(i);
-            if (entity.hp <= 0){
+            if (entity.hp <= 0) {
                 listEnemyEntit.remove(entity);
                 Str str = new Str();
                 str.x = entity.playerGridPositionX;
