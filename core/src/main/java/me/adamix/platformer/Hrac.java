@@ -21,6 +21,7 @@ public class Hrac extends Entity{
         MAXmuvement = 3;
         canPlay = true;
         listSchopnosti = new ArrayList<>();
+        hp = 10;
         creat();
     }
 
@@ -57,7 +58,7 @@ public class Hrac extends Entity{
     void playerLoop(){
         if (!canPlay) return;
         Str str = zmacknutiMysi();
-        System.out.println("ActiveAbillities = " + activeAbilitie);
+        //System.out.println("ActiveAbillities = " + activeAbilitie);
 
         if (activeAbilitie == null){
             if (str == null) {

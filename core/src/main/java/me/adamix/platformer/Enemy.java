@@ -28,7 +28,7 @@ public class Enemy extends Entity {
         drawCtverec();
         //gravitaceIg();
         animaceMovementu();
-        System.out.println("hp nepritele = " + hp);
+        //System.out.println("hp nepritele = " + hp);
         attack(attackRange, damage);
     }
 

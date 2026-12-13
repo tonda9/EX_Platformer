@@ -1,15 +1,20 @@
 package me.adamix.platformer;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.Json;
+import com.badlogic.gdx.utils.JsonWriter;
+
 import java.util.ArrayList;
 import java.util.Random;
 
 public class WaveAlgoritmus {
     public final int VRSTVASIZE = 16;
-    public float learningRate = 0.1f;
+    public float learningRate = 0.001f;
     public ArrayList<Neu> firstVrstva = new ArrayList<>();
     public ArrayList<sixteenNeu> druhaVrstva = new ArrayList<>();
     public ArrayList<Float> vahyPosledniho = new ArrayList<>();
     public int vysledek;
+    public Random random = new Random();
 
 // ======================================
 // A jsou vysledky s ReLu
@@ -35,11 +40,13 @@ public class WaveAlgoritmus {
             sixteenNeu neu = new sixteenNeu();
             druhaVrstva.add(neu);
         }
+        loadVahy();
     }
 
     public int howMany(float hpHrace, float wave, float mnozstviAbilit) {
         A_vysledky1.clear();
         Z_vysledky1.clear();
+
         for (Neu neu : firstVrstva) {
             A_vysledky1.add(neu.vypocet(hpHrace, mnozstviAbilit, wave, false));
             Z_vysledky1.add(neu.vypocet(hpHrace, mnozstviAbilit, wave, true));
@@ -52,6 +59,8 @@ public class WaveAlgoritmus {
 
         }
         int vypocet = (int) Math.floor(finalNeuron.vypocet(A_vysledky2, true));
+        vypocet = Math.min(vypocet, 20);
+        System.out.println("vypocet je " + vypocet);
         return vypocet;
     }
 
@@ -67,29 +76,29 @@ public class WaveAlgoritmus {
         }
 
         ArrayList<Float> delta1 = new ArrayList<>();
-        float eror = 0f;
-        for (int i = 0; i < VRSTVASIZE; i++) {
-            for (int j = 0; j < 16; j++) {
 
-                eror += delta2.get(j)
-                    * druhaVrstva.get(j).vahy.get(i);
+        for (int i = 0; i < VRSTVASIZE; i++) {
+            float eror = 0f;
+            for (int j = 0; j < 16; j++) {
+                eror += delta2.get(j) * druhaVrstva.get(j).vahy.get(i);
             }
-            float delta = error * (Z_vysledky1.get(i) > 0 ? 1f : 0f);
+
+            float delta = eror * (Z_vysledky1.get(i) > 0 ? 1f : 0f);
             delta1.add(delta);
         }
-    // nastaveni output neuronu
+        // nastaveni output neuronu
         for (int i = 0; i < VRSTVASIZE; i++) {
             float gradient = A_vysledky2.get(i) * error;
             finalNeuron.vahy.set(i, finalNeuron.vahy.get(i) - learningRate * gradient);
         }
         finalNeuron.rusianBias -= learningRate * error;
 
- //      nastaveni druhe vrstvy
+        //nastaveni druhe vrstvy
         for (int i = 0; i < VRSTVASIZE; i++) {
             sixteenNeu neu = druhaVrstva.get(i);
             for (int j = 0; j < VRSTVASIZE; j++) {
                 float gradient = delta2.get(i) * A_vysledky1.get(j);
-                neu.vahy.set(j, neu.vahy.get(i) - learningRate * gradient);
+                neu.vahy.set(j, neu.vahy.get(j) - learningRate * gradient);
             }
             neu.rusianBias -= learningRate * delta2.get(i);
         }
@@ -104,14 +113,86 @@ public class WaveAlgoritmus {
             neu.russianBias -= learningRate * delta;
         }
     }
+
+    public void saveVahy() {
+        Json json = new Json();
+        json.setOutputType(JsonWriter.OutputType.json);
+        StringBuilder stringBuilder = new StringBuilder();
+
+        for (Neu neu : firstVrstva) {
+            stringBuilder.append(neu.vahaHpHrace).append("±");
+            stringBuilder.append(neu.vahaMnozstviAbilit).append("±");
+            stringBuilder.append(neu.vahaWaagh).append("±");
+            stringBuilder.append(neu.russianBias).append(";");
+        }
+
+        stringBuilder.append("\n");
+        for (sixteenNeu neu : druhaVrstva) {
+            for (float vaha : neu.vahy) {
+                stringBuilder.append(vaha).append(",");
+            }
+            stringBuilder.append(neu.rusianBias).append(";");
+        }
+        stringBuilder.append("\n");
+
+        for (float vaha : finalNeuron.vahy) {
+            stringBuilder.append(vaha).append(",");
+        }
+        stringBuilder.append(finalNeuron.rusianBias);
+        Gdx.files.local("wave_weights.txt").writeString(
+            stringBuilder.toString(), false
+        );
+    }
+
+    public void loadVahy() {
+        if (Gdx.files.local("wave_weights.txt").exists()) {
+            mogExamples();
+            return;
+        }
+        String[] vrstvy = Gdx.files.local("wave_weights.txt").readString().split("\n");
+        String[] prvni = vrstvy[0].split(";");
+
+        for (int i = 0; i < VRSTVASIZE; i++) {
+            String[] hodnoty = prvni[i].split("±");
+            Neu neu = firstVrstva.get(i);
+            neu.vahaHpHrace = Float.parseFloat(hodnoty[0]);
+            neu.vahaMnozstviAbilit = Float.parseFloat(hodnoty[1]);
+            neu.vahaWaagh = Float.parseFloat(hodnoty[2]);
+            neu.russianBias = Float.parseFloat(hodnoty[3]);
+        }
+        String[] druha = vrstvy[1].split(";");
+        for (int i = 0; i < VRSTVASIZE; i++) {
+            String[] hodnoty = druha[i].split(",");
+            sixteenNeu neu = druhaVrstva.get(i);
+            for (int j = 0; j < VRSTVASIZE; j++) {
+                neu.vahy.set(j, Float.parseFloat(hodnoty[j]));
+            }
+            neu.rusianBias = Float.parseFloat(hodnoty[VRSTVASIZE]);
+        }
+        String[] posledni = vrstvy[2].split(",");
+        for (int i = 0; i < VRSTVASIZE; i++) {
+            finalNeuron.vahy.set(i, Float.parseFloat(posledni[i]));
+        }
+        finalNeuron.rusianBias = Float.parseFloat(posledni[VRSTVASIZE]);
+    }
+
+    public void mogExamples(){
+        for (int i = 0; i < 100000; i++) {
+            int hp = random.nextInt(1,100);
+            int mnozstviAbbil = random.nextInt(1, 20);
+            int waagh = random.nextInt(1,100);
+           int predict = howMany((float) hp / 100, waagh / 100f, mnozstviAbbil / 20f);
+           int theTrue = Math.max(1, Math.min(20, Math.round((2 + 0.5f * waagh) * (0.7f + 0.6f * hp / 100f))));
+           train((float) hp / 100, waagh / 50f, mnozstviAbbil / 10f, theTrue);
+        }
+    }
 }
 
-
 class Neu {
-    public float russianBias = 0.1f;
-    public float vahaHpHrace = 0.2f;
-    public float vahaMnozstviAbilit = 0.1f;
-    public float vahaWaagh = 0.3f;
+    public float russianBias = 0.67f;
+    public float vahaHpHrace = 0.9f;
+    public float vahaMnozstviAbilit = 0.005f;
+    public float vahaWaagh = 0.45f;
 
     public float vypocet(float hp, float mnozstviAbilit, float pocetRound, boolean z) {
         if (z) {

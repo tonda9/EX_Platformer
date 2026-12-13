@@ -19,7 +19,8 @@ public class GameplayCore {
     public boolean alreadyGet = false;
     public boolean gameEnd = false;
     public int waaaaght = 1;
-    public int mnozstviNepratel = 5;
+    public int enemyBudget = 1;
+    public WaveAlgoritmus waveAlgoritmus = new WaveAlgoritmus();
 
     public GameplayCore(ShapeRenderer shape, Movement movement, World world, Camera camera, int WORLDSIZE) {
         this.movement = movement;
@@ -64,6 +65,7 @@ public class GameplayCore {
         }
     }
 
+
     public void doIt() {
         if (listEnemyEntit.isEmpty()) {
             spawnNowWave();
@@ -74,12 +76,18 @@ public class GameplayCore {
         listEnemyEntit.forEach(Entity::doIt);
     }
 
-    public void spawnNowWave() {
-        spawnNowWave();
+    public void spawnNowWave(){
+        enemyBudget = Math.max(1, Math.min(20, Math.round((2 + 0.5f * waaaaght) * (0.7f + 0.6f * hrac.hp / 100f))));
+        if (waaaaght != 1){
+            waveAlgoritmus.train((float) hrac.hp / 100, waaaaght,hrac.listSchopnosti.size(), enemyBudget);
+        }
+        enemyBudget = waveAlgoritmus.howMany((float) hrac.hp / 100, waaaaght, hrac.listSchopnosti.size());
+        enemySpawn();
+        waaaaght++;
     }
 
     public void enemySpawn() {
-        for (int i = 0; i < mnozstviNepratel; i++) {
+        for (int i = 0; i < enemyBudget; i++) {
         int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka) + movement.squere_sirka / 2);
         int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska) + movement.squere_vyska / 2);
         Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
@@ -101,5 +109,9 @@ public class GameplayCore {
                 movement.map.put(str, null);
             }
         }
+    }
+
+    public void dispose(){
+        waveAlgoritmus.saveVahy();
     }
 }

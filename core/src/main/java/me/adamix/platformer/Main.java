@@ -62,6 +62,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void dispose() {
+        core.dispose();
         batch.dispose();
         image.dispose();
         shape.dispose();
