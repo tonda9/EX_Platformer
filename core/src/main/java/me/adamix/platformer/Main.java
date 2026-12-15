@@ -1,7 +1,9 @@
 package me.adamix.platformer;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -21,8 +23,8 @@ public class Main extends ApplicationAdapter {
     public World world;
     //public CSO zem;
     public TileMap map ;
-    public static int WORLDSIZE = 11;
-    public Camera camera;
+    public static int WORLDSIZE = 100;
+    public OrthographicCamera camera;
     public int tihove_zrychleni = 0;
     Movement movement;
     public Hrac hrac;
@@ -38,7 +40,11 @@ public class Main extends ApplicationAdapter {
         movement = new Movement(WORLDSIZE);
         //entity = new Entity(shape, 50,150,50,50, world, WORLDSIZE, camera, movement);
         map = new TileMap(world);
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, 1920, 1200);
        core =  new GameplayCore(shape, movement,world,camera,WORLDSIZE);
+
+
        // hrac = new Hrac(shape, 500,500,50,50, world, WORLDSIZE, camera, movement);
         //enemy = new Enemy(shape, 500,500,50,50, world, WORLDSIZE, camera, movement, hrac);
        // colisionListener = new KontrolaKolizi(hrac);

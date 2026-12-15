@@ -3,6 +3,7 @@ package me.adamix.platformer;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -39,7 +40,7 @@ public class Entity {
     //BodyDef bodyDef;
     //Body body;
     int WORLDSIZE;
-    public Camera camera;
+    public OrthographicCamera camera;
     ShapeRenderer shapeRenderer = new ShapeRenderer();
     Color color = new Color();
     int playerGridPositionX;
@@ -49,7 +50,7 @@ public class Entity {
     public boolean finishMove = false;
 
 
-    public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
+    public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
         this.shape = shape;
         this.vyska = vyska;
         this.positionY = positionY;
@@ -73,8 +74,8 @@ public class Entity {
         bodyDef.fixedRotation = true;
         body = world.createBody(bodyDef);
         */
-        squere_sirka = Gdx.graphics.getWidth() / WORLDSIZE;
-        squere_vyska = Gdx.graphics.getHeight() / WORLDSIZE;
+        squere_sirka = 100;
+        squere_vyska = 100;
 
 
         /*PolygonShape ctverec = new PolygonShape();
@@ -137,6 +138,7 @@ public class Entity {
     }
 
     public void drawCtverec() {
+        shape.setProjectionMatrix(camera.combined);
         shape.begin(ShapeRenderer.ShapeType.Filled);
         shape.rect(positionX - sirka / 2 , positionY - vyska / 2, sirka, vyska);
         shape.end();

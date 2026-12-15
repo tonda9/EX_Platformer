@@ -56,7 +56,6 @@ public class WaveAlgoritmus {
         for (sixteenNeu neu : druhaVrstva) {
             A_vysledky2.add(neu.vypocet(A_vysledky1, false));
             Z_vysledky2.add(neu.vypocet(A_vysledky1, true));
-
         }
         int vypocet = (int) Math.floor(finalNeuron.vypocet(A_vysledky2, true));
         vypocet = Math.min(vypocet, 20);
@@ -190,7 +189,7 @@ public class WaveAlgoritmus {
 
 class Neu {
     public float russianBias = 0.67f;
-    public float vahaHpHrace = 0.9f;
+    public float vahaHpHrace = 0.07f;
     public float vahaMnozstviAbilit = 0.005f;
     public float vahaWaagh = 0.45f;
 

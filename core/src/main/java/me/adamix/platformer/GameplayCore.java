@@ -1,6 +1,7 @@
 package me.adamix.platformer;
 
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -10,7 +11,7 @@ import java.util.Random;
 public class GameplayCore {
     public Movement movement;
     public World world;
-    public Camera camera;
+    public OrthographicCamera camera;
     public final int WORLDSIZE;
     public Random random = new Random();
     public ShapeRenderer shape;
@@ -22,7 +23,7 @@ public class GameplayCore {
     public int enemyBudget = 1;
     public WaveAlgoritmus waveAlgoritmus = new WaveAlgoritmus();
 
-    public GameplayCore(ShapeRenderer shape, Movement movement, World world, Camera camera, int WORLDSIZE) {
+    public GameplayCore(ShapeRenderer shape, Movement movement, World world, OrthographicCamera camera, int WORLDSIZE) {
         this.movement = movement;
         this.world = world;
         this.camera = camera;

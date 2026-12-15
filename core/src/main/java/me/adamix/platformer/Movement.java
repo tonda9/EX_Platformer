@@ -16,8 +16,8 @@ public class Movement {
 
     public Movement(int WORLDSIZE){
         this.WORLDSIZE = WORLDSIZE;
-        squere_sirka = Gdx.graphics.getWidth() / WORLDSIZE;
-        squere_vyska = Gdx.graphics.getHeight() / WORLDSIZE;
+        squere_sirka = 100;
+        squere_vyska = 100;
         zapsaniCtvercu();
     }
 

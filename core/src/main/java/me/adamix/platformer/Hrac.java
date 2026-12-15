@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -16,7 +17,7 @@ public class Hrac extends Entity{
     public ArrayList<Abilities> listSchopnosti;
     public Abilities activeAbilitie;
 
-    public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement) {
+    public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         MAXmuvement = 3;
         canPlay = true;
@@ -33,10 +34,9 @@ public class Hrac extends Entity{
 
      Str zmacknutiMysi(){
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            int mouseX = Gdx.input.getX();
-            int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-            int gridX = mouseX / squere_sirka;
-            int gridY = mouseY / squere_vyska;
+            Vector3 world = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+            int gridX = (int) Math.floor(world.x / squere_sirka);
+            int gridY = (int) Math.floor(world.y / squere_vyska);
             Str str = new Str();
             str.x = gridX;
             str.y = gridY;
@@ -87,12 +87,14 @@ public class Hrac extends Entity{
         playerLoop();
         drawCtverec();
         //gravitaceIg();
-
+        camera.position.set(positionX, positionY, 0);
+        camera.update();
         animaceMovementu();
     }
 
 
     void zvyrazneniCtvercu(int velikostVykresleniemrizky, Color color){
+        shapeRenderer.setProjectionMatrix(camera.combined);
         for (int i = 0; i < movement.listPoli.size(); i++) {
             Str str = movement.listPoli.get(i);
             if (movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, str.x,  str.y, false) <= velikostVykresleniemrizky && !moving){
@@ -125,6 +127,7 @@ public class Hrac extends Entity{
         Str str1 = new Str();
         str1.x = gridX;
         str1.y = gridY;
+        if (!movement.map.containsKey(str1)) return;
         System.out.println(movement.map.get(str1));
         if (movement.map.get(str1) != null){
             return;
@@ -150,6 +153,7 @@ public class Hrac extends Entity{
     // zatim to bude jen do + ono to aby ale nemuselo byt tezke fixnout tam mi vlastne staci upravit vlastne cely szstem takze kaslu na to
     public void atack(Abilities active, Str Target){
         if (!finishMove) return;
+        // TODO: neefektivni asi lagy idk
         if (active.plosnyDamage){
             for (var polozka : movement.map.entrySet()) {
                 Str key = polozka.getKey();

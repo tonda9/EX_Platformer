@@ -1,6 +1,7 @@
 package me.adamix.platformer;
 
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -13,7 +14,7 @@ public class Enemy extends Entity {
     public int damage = 2;
     public int attackRange = 1;
 
-    public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, Camera camera, Movement movement, Hrac hrac) {
+    public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, Hrac hrac) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         this.hrac = hrac;
         speed = 150;
@@ -127,6 +128,7 @@ public class Enemy extends Entity {
     }
 
     public void attack(int vzdalenostProAttack, int dammage) {
+        shapeRenderer.setProjectionMatrix(camera.combined);
         if (finishMove) {
             int vzdalenostostOdHrace = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY, false);
             System.out.println("vzdalenost je " + vzdalenostostOdHrace);
