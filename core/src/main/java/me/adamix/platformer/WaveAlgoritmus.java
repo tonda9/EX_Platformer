@@ -60,7 +60,7 @@ public class WaveAlgoritmus {
         }
         int vypocet = (int) Math.floor(finalNeuron.vypocet(A_vysledky2, true));
         vypocet = Math.min(vypocet, 20);
-        System.out.println("vypocet je " + vypocet);
+       System.out.println("vypocet je " + vypocet);
         return vypocet;
     }
 
@@ -145,7 +145,7 @@ public class WaveAlgoritmus {
     }
 
     public void loadVahy() {
-        if (Gdx.files.local("wave_weights.txt").exists()) {
+        if (!Gdx.files.local("wave_weights.txt").exists()) {
             mogExamples();
             return;
         }
@@ -177,13 +177,13 @@ public class WaveAlgoritmus {
     }
 
     public void mogExamples(){
-        for (int i = 0; i < 100000; i++) {
+        for (int i = 0; i < 1000000; i++) {
             int hp = random.nextInt(1,100);
             int mnozstviAbbil = random.nextInt(1, 20);
             int waagh = random.nextInt(1,100);
            int predict = howMany((float) hp / 100, waagh / 100f, mnozstviAbbil / 20f);
-           int theTrue = Math.max(1, Math.min(20, Math.round((2 + 0.5f * waagh) * (0.7f + 0.6f * hp / 100f))));
-           train((float) hp / 100, waagh / 50f, mnozstviAbbil / 10f, theTrue);
+           int theTrue = Math.max(1, Math.min(20, Math.round((2 + 1.5f * waagh) * (0.6f + 0.3f * hp / 100f))));
+           train((float) hp / 100, waagh / 100f, mnozstviAbbil / 10f, theTrue);
         }
     }
 }

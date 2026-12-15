@@ -77,11 +77,11 @@ public class GameplayCore {
     }
 
     public void spawnNowWave(){
-        enemyBudget = Math.max(1, Math.min(20, Math.round((2 + 0.5f * waaaaght) * (0.7f + 0.6f * hrac.hp / 100f))));
+        enemyBudget = Math.max(1, Math.min(20, Math.round((2 + 0.7f * waaaaght) * (0.5f + 0.6f * hrac.hp / 100f))));
         if (waaaaght != 1){
             waveAlgoritmus.train((float) hrac.hp / 100, waaaaght,hrac.listSchopnosti.size(), enemyBudget);
         }
-        enemyBudget = waveAlgoritmus.howMany((float) hrac.hp / 100, waaaaght, hrac.listSchopnosti.size());
+        enemyBudget = waveAlgoritmus.howMany((float) hrac.hp / 100, waaaaght / 100f, hrac.listSchopnosti.size()/20f);
         enemySpawn();
         waaaaght++;
     }

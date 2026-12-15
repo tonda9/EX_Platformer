@@ -21,7 +21,7 @@ public class Hrac extends Entity{
         MAXmuvement = 3;
         canPlay = true;
         listSchopnosti = new ArrayList<>();
-        hp = 10;
+
         creat();
     }
 
