@@ -27,6 +27,7 @@ public class Hrac extends Entity{
 
     public void creat(){
         listSchopnosti.add(new Abilities(100, 1, false, 1));
+        listSchopnosti.add(new Abilities(100,10,true,1));
 
     }
 
@@ -42,7 +43,7 @@ public class Hrac extends Entity{
             return str;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.A)){
-            activeAbilitie = listSchopnosti.get(0);
+            activeAbilitie = listSchopnosti.get(1);
             System.out.println("au");
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.M)){
@@ -150,16 +151,18 @@ public class Hrac extends Entity{
     public void atack(Abilities active, Str Target){
         if (!finishMove) return;
         if (active.plosnyDamage){
-            int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
-            for (int[] ints : smery) {
-                Str str = new Str();
-                str.x = playerGridPositionX + ints[0];
-                str.y = playerGridPositionY + ints[1];
-                Entity entity = movement.map.get(str);
-                if (entity != null ){
-                    entity.hp -= active.damage;
+            for (var polozka : movement.map.entrySet()) {
+                Str key = polozka.getKey();
+                Entity entity = polozka.getValue();
+                int vzdalenost = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, key.x, key.y, false);
+                if (entity != null){
+                    if (vzdalenost <= active.range){
+                        entity.hp -= active.damage;
+                    }
                 }
+
             }
+
             afterAttack();
             return;
         }

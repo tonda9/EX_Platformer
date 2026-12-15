@@ -182,7 +182,7 @@ public class WaveAlgoritmus {
             int mnozstviAbbil = random.nextInt(1, 20);
             int waagh = random.nextInt(1,100);
            int predict = howMany((float) hp / 100, waagh / 100f, mnozstviAbbil / 20f);
-           int theTrue = Math.max(1, Math.min(20, Math.round((2 + 1.5f * waagh) * (0.6f + 0.3f * hp / 100f))));
+           int theTrue = Math.max(1, Math.min(20, Math.round((2 + 0.9f * waagh) * (0.6f + 0.4f * hp / 100f))));
            train((float) hp / 100, waagh / 100f, mnozstviAbbil / 10f, theTrue);
         }
     }
