@@ -91,8 +91,15 @@ public class GameplayCore {
         for (int i = 0; i < enemyBudget; i++) {
         int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka) + movement.squere_sirka / 2);
         int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska) + movement.squere_vyska / 2);
-        Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
-        listEnemyEntit.add(enemy);
+        Str str = new Str();
+        str.x = GridX;
+        str.y = GridY;
+        if (movement.map.get(str) != null){
+            i--;
+        }else {
+            Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
+            listEnemyEntit.add(enemy);
+        }
         }
     }
 

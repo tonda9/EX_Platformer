@@ -23,7 +23,7 @@ public class Main extends ApplicationAdapter {
     public World world;
     //public CSO zem;
     public TileMap map ;
-    public static int WORLDSIZE = 100;
+    public static int WORLDSIZE = 50;
     public OrthographicCamera camera;
     public int tihove_zrychleni = 0;
     Movement movement;

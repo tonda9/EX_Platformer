@@ -97,7 +97,7 @@ public class Hrac extends Entity{
         shapeRenderer.setProjectionMatrix(camera.combined);
         for (int i = 0; i < movement.listPoli.size(); i++) {
             Str str = movement.listPoli.get(i);
-            if (movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, str.x,  str.y, false) <= velikostVykresleniemrizky && !moving){
+            if (movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, str.x,  str.y, false) <= velikostVykresleniemrizky && !moving && canPlay){
                 shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
                 shapeRenderer.setColor(color);
                 shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
