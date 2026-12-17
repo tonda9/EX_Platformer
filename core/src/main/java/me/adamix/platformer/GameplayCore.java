@@ -20,7 +20,7 @@ public class GameplayCore {
     public boolean alreadyGet = false;
     public boolean gameEnd = false;
     public int waaaaght = 1;
-    public int enemyBudget = 1;
+    public int enemyBudget = 30;
     public WaveAlgoritmus waveAlgoritmus = new WaveAlgoritmus();
 
     public GameplayCore(ShapeRenderer shape, Movement movement, World world, OrthographicCamera camera, int WORLDSIZE) {
@@ -51,7 +51,6 @@ public class GameplayCore {
             Entity entity = listEnemyEntit.get(i);
             if (!entity.canPlay) idk++;
             //System.out.println("can play = " + entity.canPlay);
-
         }
         // zacatek noveho kola
         if (idk == listEnemyEntit.size() && alreadyGet) {
@@ -89,17 +88,25 @@ public class GameplayCore {
 
     public void enemySpawn() {
         for (int i = 0; i < enemyBudget; i++) {
-        int GridX = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_sirka) + movement.squere_sirka / 2);
-        int GridY = (int) ((random.nextInt(0, WORLDSIZE) * movement.squere_vyska) + movement.squere_vyska / 2);
+            int rawGridX = random.nextInt(-7 + hrac.playerGridPositionX, 7 + hrac.playerGridPositionX);
+            int rawGridY = random.nextInt(-7 + hrac.playerGridPositionY, 7 + hrac.playerGridPositionY);
+        int GridX = (int) ((rawGridX * movement.squere_sirka) + movement.squere_sirka / 2);
+        int GridY = (int) ((rawGridY * movement.squere_vyska) + movement.squere_vyska / 2);
+        Str str1 = new Str();
+        str1.x = rawGridX;
+        str1.y = rawGridY;
         Str str = new Str();
         str.x = GridX;
         str.y = GridY;
-        if (movement.map.get(str) != null){
+            System.out.println(movement.map.get(str));
+        if (movement.map.get(str1) != null || !movement.map.containsKey(str1)){
             i--;
         }else {
             Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
+            movement.map.put(str, enemy);
             listEnemyEntit.add(enemy);
         }
+
         }
     }
 

@@ -15,12 +15,10 @@ public class WaveAlgoritmus {
     public ArrayList<Float> vahyPosledniho = new ArrayList<>();
     public int vysledek;
     public Random random = new Random();
-
 // ======================================
 // A jsou vysledky s ReLu
 // Z jsou vysledky bez ReLU
 //=======================================
-
     public sixteenNeu finalNeuron = new sixteenNeu();
     ArrayList<Float> A_vysledky1 = new ArrayList<>();
     ArrayList<Float> A_vysledky2 = new ArrayList<>();

@@ -60,6 +60,7 @@ public class Main extends ApplicationAdapter {
         batch.end();
         //randomTest.drawCSO();
         // zem.drawCSO();
+        //huiht uyh gytrewqasdfghjkl,mnbvcxz bhg bvh bhhkb gy gu
         // map.draw();
         core.doIt();
         //colisionListener.respawn();

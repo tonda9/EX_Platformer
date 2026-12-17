@@ -1,2 +1,3 @@
+Sprite-0003.aseprite
 libgdx.png
 map.tmx
