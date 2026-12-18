@@ -32,8 +32,9 @@ public class Hrac extends Entity{
 
     public void creat(){
         listSchopnosti.add(new Abilities(100, 1, false, 1));
-        listSchopnosti.add(new Abilities(100,10,true,1));
-        unlockAbilities.add(listSchopnosti.get(0));
+        listSchopnosti.add(new Abilities(100,8,true,1));
+        //TODO tohle odstranit potom
+        unlockAbilities = listSchopnosti;
         //image = new Texture("libgdx.png");
 
     }
@@ -47,10 +48,6 @@ public class Hrac extends Entity{
             str.x = gridX;
             str.y = gridY;
             return str;
-        }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.A)){
-            activeAbilitie = listSchopnosti.get(1);
-            System.out.println("au");
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.M)){
             activeAbilitie = null;
@@ -160,7 +157,7 @@ public class Hrac extends Entity{
     public void atack(Abilities active, Str Target){
         if (!finishMove) return;
         // TODO: neefektivni asi lagy idk
-        if (active.plosnyDamage){
+        if (active.plosnyDamage && movement.zjisteniVzdalenosti(Target.x, Target.y, playerGridPositionX, playerGridPositionY, false) <= active.range){
             for (var polozka : movement.map.entrySet()) {
                 Str key = polozka.getKey();
                 Entity entity = polozka.getValue();

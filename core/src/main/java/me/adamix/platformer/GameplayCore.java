@@ -73,8 +73,8 @@ public class GameplayCore {
             spawnNowWave();
         }
         turn();
-        screen.render();
-        hrac.doIt();
+
+        hrac.doIt();screen.render();
         hpCheck();
         listEnemyEntit.forEach(Entity::doIt);
 
