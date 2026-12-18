@@ -5,7 +5,9 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.*;
@@ -28,6 +30,7 @@ public class Entity {
     public boolean moving = false;
     public int speed = 300;
     public int POmocPLSnezvladamTo = 0;
+    public float stateTime;
 
    // public boolean isOnGround;
     //public boolean necoNaPravo;
@@ -47,6 +50,8 @@ public class Entity {
     public int hp = 100;
     public boolean canPlay = false;
     public boolean finishMove = false;
+    public Texture spriteSheet;
+    public Animation<TextureRegion> animace;
 
 
     public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
@@ -66,7 +71,14 @@ public class Entity {
 
     public void create() {
         batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+        spriteSheet = new Texture("enemy1.png");
+        TextureRegion[][] docasne = TextureRegion.split(spriteSheet, 100,100);
+        TextureRegion[] snimky = new TextureRegion[docasne[0].length];
+        for (int i = 0; i < docasne[0].length; i++) {
+            snimky[i] = docasne[0][i];
+        }
+        animace = new Animation<>(0.1f, snimky);
+        animace.setPlayMode(Animation.PlayMode.LOOP);
         /*bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.DynamicBody;
         bodyDef.position.set(positionX, positionY);
@@ -137,10 +149,12 @@ public class Entity {
     }
 
     public void drawCtverec() {
+        stateTime += Gdx.graphics.getDeltaTime();
+        TextureRegion aktualniSnimek = animace.getKeyFrame(stateTime, true);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        batch.draw(image,positionX - sirka / 2 , positionY - vyska / 2, sirka, vyska);
-       batch.end();
+        batch.draw(aktualniSnimek, positionX - sirka / 2f, positionY - vyska / 2f, sirka, vyska);
+        batch.end();
     }
 
     public void doIt(){
@@ -154,6 +168,7 @@ public class Entity {
 
     public void animaceMovementu(){
        if (!moving) return;
+
         float dx = targetX - positionX;
         float dy = targetY - positionY;
 

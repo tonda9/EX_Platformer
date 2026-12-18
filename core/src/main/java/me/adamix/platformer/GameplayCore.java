@@ -106,7 +106,7 @@ public class GameplayCore {
         if (movement.map.get(str1) != null || !movement.map.containsKey(str1)){
             i--;
         }else {
-            Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
+            Enemy enemy = new Enemy(shape, GridX, GridY, 100, 100, world, WORLDSIZE, camera, movement, hrac);
             movement.map.put(str1, enemy);
             listEnemyEntit.add(enemy);
         }

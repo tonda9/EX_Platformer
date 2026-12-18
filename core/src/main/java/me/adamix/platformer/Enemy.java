@@ -2,6 +2,7 @@ package me.adamix.platformer;
 
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -20,6 +21,7 @@ public class Enemy extends Entity {
         speed = 150;
         MAXmuvement = 3;
         canPlay = false;
+        image = new Texture("enemy1.png");
     }
 
     @Override
