@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -15,13 +16,16 @@ import java.util.HashMap;
 
 public class Hrac extends Entity{
     public ArrayList<Abilities> listSchopnosti;
+    public ArrayList<Abilities> unlockAbilities;
     public Abilities activeAbilitie;
+
 
     public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
         super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
         MAXmuvement = 3;
         canPlay = true;
         listSchopnosti = new ArrayList<>();
+        unlockAbilities = new ArrayList<>();
 
         creat();
     }
@@ -29,6 +33,8 @@ public class Hrac extends Entity{
     public void creat(){
         listSchopnosti.add(new Abilities(100, 1, false, 1));
         listSchopnosti.add(new Abilities(100,10,true,1));
+        unlockAbilities.add(listSchopnosti.get(0));
+        //image = new Texture("libgdx.png");
 
     }
 
@@ -139,7 +145,7 @@ public class Hrac extends Entity{
             0
         );
 
-        int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, gridX, gridY, true);
+        int celkova_vzdalenost=  movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, gridX, gridY, false);
         if (celkova_vzdalenost <= MAXmuvement && canPlay){
             targetX = mouse.x;
             targetY = mouse.y;

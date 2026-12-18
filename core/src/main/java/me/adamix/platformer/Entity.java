@@ -29,12 +29,11 @@ public class Entity {
     public int speed = 300;
     public int POmocPLSnezvladamTo = 0;
 
-
    // public boolean isOnGround;
     //public boolean necoNaPravo;
     //public boolean necoNaLevo;
-    private SpriteBatch batch;
-    private Texture image;
+    public SpriteBatch batch = new SpriteBatch();
+    public Texture image;
     public ShapeRenderer shape;
     public World world;
     //BodyDef bodyDef;
@@ -138,10 +137,10 @@ public class Entity {
     }
 
     public void drawCtverec() {
-        shape.setProjectionMatrix(camera.combined);
-        shape.begin(ShapeRenderer.ShapeType.Filled);
-        shape.rect(positionX - sirka / 2 , positionY - vyska / 2, sirka, vyska);
-        shape.end();
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
+        batch.draw(image,positionX - sirka / 2 , positionY - vyska / 2, sirka, vyska);
+       batch.end();
     }
 
     public void doIt(){

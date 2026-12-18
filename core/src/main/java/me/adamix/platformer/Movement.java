@@ -39,7 +39,7 @@ public class Movement {
         float dY = posotionY - targetY;
         int vzdalenost = (int) Math.ceil(Math.sqrt(dX * dX + dY * dY));
         if (vypis) {
-            System.out.printf("vzdalenost je " + vzdalenost);
+              System.out.printf("vzdalenost je " + vzdalenost);
         }
         return vzdalenost;
     }

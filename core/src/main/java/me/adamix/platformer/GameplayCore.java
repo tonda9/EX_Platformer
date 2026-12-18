@@ -22,6 +22,7 @@ public class GameplayCore {
     public int waaaaght = 1;
     public int enemyBudget = 30;
     public WaveAlgoritmus waveAlgoritmus = new WaveAlgoritmus();
+    public Screen screen;
 
     public GameplayCore(ShapeRenderer shape, Movement movement, World world, OrthographicCamera camera, int WORLDSIZE) {
         this.movement = movement;
@@ -35,6 +36,7 @@ public class GameplayCore {
     private void create() {
          listEnemyEntit = new ArrayList<>();
         hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement);
+        screen = new Screen(hrac);
         enemySpawn();
     }
 
@@ -71,9 +73,11 @@ public class GameplayCore {
             spawnNowWave();
         }
         turn();
+        screen.render();
         hrac.doIt();
         hpCheck();
         listEnemyEntit.forEach(Entity::doIt);
+
     }
 
     public void spawnNowWave(){
@@ -103,10 +107,9 @@ public class GameplayCore {
             i--;
         }else {
             Enemy enemy = new Enemy(shape, GridX, GridY, 50, 50, world, WORLDSIZE, camera, movement, hrac);
-            movement.map.put(str, enemy);
+            movement.map.put(str1, enemy);
             listEnemyEntit.add(enemy);
         }
-
         }
     }
 
@@ -128,5 +131,6 @@ public class GameplayCore {
 
     public void dispose(){
         waveAlgoritmus.saveVahy();
+        screen.dispose();
     }
 }

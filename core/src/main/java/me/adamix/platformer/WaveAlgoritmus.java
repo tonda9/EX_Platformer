@@ -57,7 +57,7 @@ public class WaveAlgoritmus {
         }
         int vypocet = (int) Math.floor(finalNeuron.vypocet(A_vysledky2, true));
         vypocet = Math.min(vypocet, 20);
-       System.out.println("vypocet je " + vypocet);
+      // System.out.println("vypocet je " + vypocet);
         return vypocet;
     }
 
@@ -174,7 +174,7 @@ public class WaveAlgoritmus {
     }
 
     public void mogExamples(){
-        for (int i = 0; i < 1000000; i++) {
+        for (int i = 0; i < 10000000; i++) {
             int hp = random.nextInt(1,100);
             int mnozstviAbbil = random.nextInt(1, 20);
             int waagh = random.nextInt(1,100);
