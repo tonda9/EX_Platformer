@@ -36,8 +36,9 @@ public class GameplayCore {
     private void create() {
          listEnemyEntit = new ArrayList<>();
         hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement);
-        screen = new Screen(hrac);
         enemySpawn();
+        screen = new Screen(hrac, listEnemyEntit);
+
     }
 
     public void turn() {

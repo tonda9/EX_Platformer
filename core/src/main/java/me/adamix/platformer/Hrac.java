@@ -31,7 +31,7 @@ public class Hrac extends Entity{
     }
 
     public void creat(){
-        listSchopnosti.add(new Abilities(100, 1, false, 1));
+        listSchopnosti.add(new Abilities(50, 1, false, 1));
         listSchopnosti.add(new Abilities(100,8,true,1));
         //TODO tohle odstranit potom
         unlockAbilities = listSchopnosti;

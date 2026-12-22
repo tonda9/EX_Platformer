@@ -17,15 +17,19 @@ public class Screen {
     public int spaceDown = 20;
     public int spaceRight = 30;
     public int MAXabilITICOuNT = 20;
+    public int hpBarVyska = 30;
+    public int hpBarSirka = 100;
+    ArrayList<Entity> listEnemyEntit;
 
     Hrac hrac;
     private Rectangle rectangle = new Rectangle();
     private Vector3 touchPos = new Vector3();
     ArrayList<Rectangle> list = new ArrayList<>();
 
-    public Screen(Hrac hrac) {
+    public Screen(Hrac hrac, ArrayList<Entity> listEnemyEntit) {
         this.hrac = hrac;
         this.shapeRenderer = new ShapeRenderer();
+        this.listEnemyEntit = listEnemyEntit;
     }
 
     public void render() {
@@ -50,6 +54,23 @@ public class Screen {
                 }
             }
         }
+        float startX1 =  spaceRight;
+        int i = 0;
+        //System.out.println("listenemyentit = " + listEnemyEntit.size());
+        for (Entity entity : listEnemyEntit) {
+
+            System.out.println("hp enemy " + entity.hp);
+            float y = startY - (squareVyska + spaceDown) * i;
+            float hp = (float )entity.hp / 100;
+            shapeRenderer.setColor(Color.WHITE);
+            shapeRenderer.rect(startX1, y, hpBarSirka, hpBarVyska);
+            shapeRenderer.setColor(Color.GREEN);
+            //list.add(new Rectangle(startX1, y, squereSirka , squareVyska));
+            System.out.println("hp enemy " + hp);
+            shapeRenderer.rect(startX1, y, hpBarSirka * hp, hpBarVyska);
+            i++;
+        }
+
 
         shapeRenderer.end();
     }
