@@ -157,6 +157,14 @@ public class Entity {
         batch.end();
     }
 
+    public void zvyrazneni(){
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.GREEN);
+        shapeRenderer.rect(positionX - sirka / 2f, positionY - vyska / 2f, sirka, vyska);
+        shapeRenderer.end();
+
+    }
+
     public void doIt(){
         aktualizacePozice();
         //zvyeazneniCtvercu();
