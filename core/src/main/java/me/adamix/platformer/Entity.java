@@ -35,7 +35,7 @@ public class Entity {
    // public boolean isOnGround;
     //public boolean necoNaPravo;
     //public boolean necoNaLevo;
-    public SpriteBatch batch = new SpriteBatch();
+    public SpriteBatch batch;
     public Texture image;
     public ShapeRenderer shape;
     public World world;
@@ -54,7 +54,7 @@ public class Entity {
     public Animation<TextureRegion> animace;
 
 
-    public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
+    public Entity(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, SpriteBatch batch) {
         this.shape = shape;
         this.vyska = vyska;
         this.positionY = positionY;
@@ -65,6 +65,7 @@ public class Entity {
         this.world = world;
         this.WORLDSIZE = WORLDSIZE;
         this.camera = camera;
+        this.batch = batch;
 
         create();
     }

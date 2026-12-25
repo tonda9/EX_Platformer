@@ -3,6 +3,7 @@ package me.adamix.platformer;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -15,8 +16,8 @@ public class Enemy extends Entity {
     public int damage = 2;
     public int attackRange = 1;
 
-    public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, Hrac hrac) {
-        super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
+    public Enemy(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, Hrac hrac, SpriteBatch batch) {
+        super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement, batch);
         this.hrac = hrac;
         speed = 150;
         MAXmuvement = 3;

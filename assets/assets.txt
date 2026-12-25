@@ -1,5 +1,8 @@
 Sprite-0001.aseprite
+Sprite-0002.aseprite
 Sprite-0003.aseprite
 enemy1.png
 libgdx.png
 map.tmx
+utokyMenu.aseprite
+utokyMenu.png

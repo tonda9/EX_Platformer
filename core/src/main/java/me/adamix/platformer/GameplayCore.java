@@ -2,6 +2,7 @@ package me.adamix.platformer;
 
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -23,6 +24,7 @@ public class GameplayCore {
     public int enemyBudget = 30;
     public WaveAlgoritmus waveAlgoritmus = new WaveAlgoritmus();
     public Screen screen;
+    public SpriteBatch batch;
 
     public GameplayCore(ShapeRenderer shape, Movement movement, World world, OrthographicCamera camera, int WORLDSIZE) {
         this.movement = movement;
@@ -35,9 +37,10 @@ public class GameplayCore {
 
     private void create() {
          listEnemyEntit = new ArrayList<>();
-        hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement);
+         batch = new SpriteBatch();
+        hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement,batch);
         enemySpawn();
-        screen = new Screen(hrac, listEnemyEntit);
+        screen = new Screen(hrac, listEnemyEntit,batch);
 
     }
 
@@ -75,10 +78,11 @@ public class GameplayCore {
         }
         turn();
 
-        hrac.doIt();screen.render();
+        hrac.doIt();
+
         hpCheck();
         listEnemyEntit.forEach(Entity::doIt);
-
+        screen.render();
     }
 
     public void spawnNowWave(){
@@ -107,7 +111,7 @@ public class GameplayCore {
         if (movement.map.get(str1) != null || !movement.map.containsKey(str1)){
             i--;
         }else {
-            Enemy enemy = new Enemy(shape, GridX, GridY, 100, 100, world, WORLDSIZE, camera, movement, hrac);
+            Enemy enemy = new Enemy(shape, GridX, GridY, 100, 100, world, WORLDSIZE, camera, movement, hrac, batch);
             movement.map.put(str1, enemy);
             listEnemyEntit.add(enemy);
         }
@@ -133,5 +137,6 @@ public class GameplayCore {
     public void dispose(){
         waveAlgoritmus.saveVahy();
         screen.dispose();
+        batch.dispose();
     }
 }

@@ -3,6 +3,8 @@ package me.adamix.platformer;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector3;
@@ -25,43 +27,46 @@ public class Screen {
     private Vector3 touchPos = new Vector3();
     ArrayList<Rectangle> list = new ArrayList<>();
     ArrayList<Rectangle>hpList = new ArrayList<>();
+    SpriteBatch batch ;
+    Texture abilitiesMenu ;
 
-    public Screen(Hrac hrac, ArrayList<Entity> listEnemyEntit) {
+    public Screen(Hrac hrac, ArrayList<Entity> listEnemyEntit, SpriteBatch batch) {
         this.hrac = hrac;
         this.shapeRenderer = new ShapeRenderer();
         this.listEnemyEntit = listEnemyEntit;
+        this.batch = batch;
+        crate();
+    }
+
+    public void crate(){
+        abilitiesMenu = new Texture(Gdx.files.internal("utokyMenu.png"));
     }
 
     public void render() {
-        float startX = Gdx.graphics.getWidth() - squereSirka - spaceRight;
         float startY = Gdx.graphics.getHeight() - squareVyska;
 
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(Color.BLACK);
+        abilitiesBarDraw();
 
-        // render policek na abbility hrace
-        for (int i = 0; i < hrac.unlockAbilities.size(); i++) {
-            float y = startY - (squareVyska + spaceDown) * i;
-            shapeRenderer.rect(startX, y, squereSirka, squareVyska);
-            list.add(new Rectangle(startX, y, squereSirka, squareVyska));
-        }
-        float startX1 =  spaceRight;
+        float startX =  spaceRight;
         int i = 0;
-        //System.out.println("listenemyentit = " + listEnemyEntit.size());
-
         // hp bar render
         for (Entity entity : listEnemyEntit) {
-            System.out.println("hp enemy " + entity.hp);
+            //System.out.println("hp enemy " + entity.hp);
             float y = startY - (squareVyska + (float) spaceDown ) * i;
             float hp = (float )entity.hp / 100;
             shapeRenderer.setColor(Color.WHITE);
-            shapeRenderer.rect(startX1, y, hpBarSirka, hpBarVyska);
+            shapeRenderer.rect(startX, y, hpBarSirka, hpBarVyska);
             shapeRenderer.setColor(Color.GREEN);
-            hpList.add(new Rectangle(startX1, y, hpBarSirka, hpBarVyska));
-            System.out.println("hp enemy " + hp);
-            shapeRenderer.rect(startX1, y, hpBarSirka * hp, hpBarVyska);
+            hpList.add(new Rectangle(startX, y, hpBarSirka, hpBarVyska));
+           // System.out.println("hp enemy " + hp);
+            shapeRenderer.rect(startX, y, hpBarSirka * hp, hpBarVyska);
             i++;
         }
+        int playerBarHpD = 50;
+        shapeRenderer.setColor(Color.WHITE);
+        shapeRenderer.rect((float)Gdx.graphics.getWidth() /2 - 100 , playerBarHpD, 200, 50);
+        shapeRenderer.setColor(Color.GREEN);
+        shapeRenderer.rect((float)Gdx.graphics.getWidth() /2 - 100 , playerBarHpD, Math.max(0,(float)hrac.hp / 100 * 200), 50);
 
        kontrolaStisku();
 
@@ -69,6 +74,30 @@ public class Screen {
         hpList.clear();
         shapeRenderer.end();
 
+    }
+
+    public void abilitiesBarDraw() {
+        float menuSirka = 200;
+        float menuX = Gdx.graphics.getWidth() - menuSirka;
+
+        batch.begin();
+        batch.draw(abilitiesMenu, menuX, 0, menuSirka, Gdx.graphics.getHeight());
+        batch.end();
+
+        int sirkaUtoku = 140;
+        int vyskaUtoku = 85;
+        int mezeraMeziUtoky = 65;
+        int odsazeniZleva = 38;
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.BLACK);
+
+        for (int i = 0; i < hrac.unlockAbilities.size(); i++) {
+            float x = menuX + odsazeniZleva;
+            float y = Gdx.graphics.getHeight() - vyskaUtoku - (vyskaUtoku + mezeraMeziUtoky) * i;
+            shapeRenderer.rect(x, y, sirkaUtoku, vyskaUtoku);
+            list.add(new Rectangle(x, y, sirkaUtoku, vyskaUtoku));
+        }
     }
 
     public void kontrolaStisku(){
@@ -93,7 +122,6 @@ public class Screen {
                     entity.zvyrazneni();
                 }
             }
-
         }
     }
 

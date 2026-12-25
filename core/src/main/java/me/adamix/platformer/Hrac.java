@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
@@ -20,8 +21,8 @@ public class Hrac extends Entity{
     public Abilities activeAbilitie;
 
 
-    public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement) {
-        super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement);
+    public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, SpriteBatch batch) {
+        super(shape, positionX, positionY, vyska, sirka, world, WORLDSIZE, camera, movement, batch);
         MAXmuvement = 3;
         canPlay = true;
         listSchopnosti = new ArrayList<>();
@@ -31,8 +32,8 @@ public class Hrac extends Entity{
     }
 
     public void creat(){
-        listSchopnosti.add(new Abilities(50, 1, false, 1));
-        listSchopnosti.add(new Abilities(100,8,true,1));
+        listSchopnosti.add(new Abilities(50, 1, false, 1, batch));
+        listSchopnosti.add(new Abilities(100,8,true,1, batch));
         //TODO tohle odstranit potom
         unlockAbilities = listSchopnosti;
         //image = new Texture("libgdx.png");
@@ -163,7 +164,7 @@ public class Hrac extends Entity{
                 Entity entity = polozka.getValue();
                 int vzdalenost = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, key.x, key.y, false);
                 if (entity != null){
-                    if (vzdalenost <= active.range){
+                    if (vzdalenost <= active.range && !entity.equals(this)){
                         entity.hp -= active.damage;
                     }
                 }
