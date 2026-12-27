@@ -19,7 +19,7 @@ public class Screen {
     public int spaceDown = 20;
     public int spaceRight = 30;
     public int MAXabilITICOuNT = 20;
-    public int hpBarVyska = 50;
+    public int hpBarVyska = 70;
     public int hpBarSirka = 100;
     ArrayList<Entity> listEnemyEntit;
     Hrac hrac;
@@ -27,14 +27,15 @@ public class Screen {
     private Vector3 touchPos = new Vector3();
     ArrayList<Rectangle> list = new ArrayList<>();
     ArrayList<Rectangle>hpList = new ArrayList<>();
+    private static final float MENU_PODIL_SIRKY = 200f / 1920f;
     SpriteBatch batch ;
     Texture abilitiesMenu ;
 
-    public Screen(Hrac hrac, ArrayList<Entity> listEnemyEntit, SpriteBatch batch) {
+    public Screen(Hrac hrac, ArrayList<Entity> listEnemyEntit) {
         this.hrac = hrac;
         this.shapeRenderer = new ShapeRenderer();
         this.listEnemyEntit = listEnemyEntit;
-        this.batch = batch;
+        this.batch = new SpriteBatch();
         crate();
     }
 
@@ -77,17 +78,18 @@ public class Screen {
     }
 
     public void abilitiesBarDraw() {
-        float menuSirka = 200;
-        float menuX = Gdx.graphics.getWidth() - menuSirka;
-
+        float sirka = Gdx.graphics.getWidth();
+        float vyska = Gdx.graphics.getHeight();
+        float menuSirka = sirka * MENU_PODIL_SIRKY;
+        float menuX = sirka - menuSirka;
         batch.begin();
-        batch.draw(abilitiesMenu, menuX, 0, menuSirka, Gdx.graphics.getHeight());
+        batch.draw(abilitiesMenu, menuX, 0, menuSirka, vyska);
         batch.end();
 
-        int sirkaUtoku = 140;
-        int vyskaUtoku = 85;
-        int mezeraMeziUtoky = 65;
-        int odsazeniZleva = 38;
+        float sirkaUtoku = 220 * menuSirka / 350f;
+        float vyskaUtoku = 100 * vyska / 1080f;
+        float mezeraMeziUtoky = 64 * vyska / 1080f;
+        float odsazeniZleva = 64 * menuSirka / 350f;
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.BLACK);
@@ -116,7 +118,6 @@ public class Screen {
 
             for (Rectangle rectangle1 : hpList) {
                 if (rectangle1.contains(x, y)){
-
                     int i = hpList.indexOf(rectangle1);
                     Entity entity = listEnemyEntit.get(i);
                     entity.zvyrazneni();

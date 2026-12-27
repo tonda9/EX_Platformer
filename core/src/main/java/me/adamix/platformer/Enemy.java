@@ -22,7 +22,8 @@ public class Enemy extends Entity {
         speed = 150;
         MAXmuvement = 3;
         canPlay = false;
-        image = new Texture("enemy1.png");
+        spriteSheet = new Texture("enemy1.png");
+        nacteniBaseAnimace();
     }
 
     @Override

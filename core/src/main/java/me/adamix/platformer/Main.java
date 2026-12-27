@@ -14,9 +14,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
-    private Texture image;
     public ShapeRenderer shape;
-    public Entity entity;
 
     //public KontrolaKolizi colisionListener;
     //public CSO randomTest;
@@ -27,15 +25,12 @@ public class Main extends ApplicationAdapter {
     public OrthographicCamera camera;
     public int tihove_zrychleni = 0;
     Movement movement;
-    public Hrac hrac;
-    public Enemy enemy;
     GameplayCore core ;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
         shape = new ShapeRenderer();
-        image = new Texture("libgdx.png");
         world = new World(new Vector2(0, tihove_zrychleni), true);
         movement = new Movement(WORLDSIZE);
         //entity = new Entity(shape, 50,150,50,50, world, WORLDSIZE, camera, movement);
@@ -71,7 +66,6 @@ public class Main extends ApplicationAdapter {
     public void dispose() {
         core.dispose();
         batch.dispose();
-        image.dispose();
         shape.dispose();
         world.dispose();
     }

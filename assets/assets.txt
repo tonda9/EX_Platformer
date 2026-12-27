@@ -1,3 +1,5 @@
+KV.aseprite
+KV_animated.png
 Sprite-0001.aseprite
 Sprite-0002.aseprite
 Sprite-0003.aseprite

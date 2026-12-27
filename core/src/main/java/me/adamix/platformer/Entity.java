@@ -51,6 +51,7 @@ public class Entity {
     public boolean canPlay = false;
     public boolean finishMove = false;
     public Texture spriteSheet;
+    public boolean pojeb = true;
     public Animation<TextureRegion> animace;
 
 
@@ -71,15 +72,9 @@ public class Entity {
     }
 
     public void create() {
-        batch = new SpriteBatch();
-        spriteSheet = new Texture("enemy1.png");
-        TextureRegion[][] docasne = TextureRegion.split(spriteSheet, 100,100);
-        TextureRegion[] snimky = new TextureRegion[docasne[0].length];
-        for (int i = 0; i < docasne[0].length; i++) {
-            snimky[i] = docasne[0][i];
-        }
-        animace = new Animation<>(0.1f, snimky);
-        animace.setPlayMode(Animation.PlayMode.LOOP);
+
+        //spriteSheet = new Texture("enemy1.png");
+
         /*bodyDef = new BodyDef();
         bodyDef.type = BodyDef.BodyType.DynamicBody;
         bodyDef.position.set(positionX, positionY);
@@ -125,6 +120,8 @@ public class Entity {
         contactDetector.dispose();
     }
 
+
+
     public void gravitaceIg(){
         Vector2 vector = body.getLinearVelocity();
        // System.out.println("vector y je " + vector.y);
@@ -144,12 +141,23 @@ public class Entity {
     }
 
  */
+    public void nacteniBaseAnimace(){
+        TextureRegion[][] docasne = TextureRegion.split(spriteSheet, 100,100);
+        TextureRegion[] snimky = new TextureRegion[docasne[0].length];
+        for (int i = 0; i < docasne[0].length; i++) {
+            snimky[i] = docasne[0][i];
+        }
+        animace = new Animation<>(0.1f, snimky);
+        animace.setPlayMode(Animation.PlayMode.LOOP);
+    }
+
     public void aktualizacePozice() {
         playerGridPositionX = (int)(positionX  / squere_sirka);
         playerGridPositionY = (int)(positionY / squere_vyska);
     }
 
     public void drawCtverec() {
+
         stateTime += Gdx.graphics.getDeltaTime();
         TextureRegion aktualniSnimek = animace.getKeyFrame(stateTime, true);
         batch.setProjectionMatrix(camera.combined);

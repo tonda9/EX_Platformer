@@ -38,10 +38,9 @@ public class GameplayCore {
     private void create() {
          listEnemyEntit = new ArrayList<>();
          batch = new SpriteBatch();
-        hrac = new Hrac(shape, 500, 500, 50, 50, world, WORLDSIZE, camera, movement,batch);
+        hrac = new Hrac(shape, 500, 500, 100, 100, world, WORLDSIZE, camera, movement,batch);
         enemySpawn();
-        screen = new Screen(hrac, listEnemyEntit,batch);
-
+        screen = new Screen(hrac, listEnemyEntit);
     }
 
     public void turn() {

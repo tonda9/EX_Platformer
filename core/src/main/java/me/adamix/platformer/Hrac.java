@@ -36,7 +36,8 @@ public class Hrac extends Entity{
         listSchopnosti.add(new Abilities(100,8,true,1, batch));
         //TODO tohle odstranit potom
         unlockAbilities = listSchopnosti;
-        //image = new Texture("libgdx.png");
+       spriteSheet = new Texture("KV_animated.png");
+        nacteniBaseAnimace();
 
     }
 
