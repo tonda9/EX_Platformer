@@ -45,8 +45,8 @@ public class Entity {
     public OrthographicCamera camera;
     ShapeRenderer shapeRenderer = new ShapeRenderer();
     Color color = new Color();
-    int playerGridPositionX;
-    int playerGridPositionY;
+   public int playerGridPositionX;
+    public int playerGridPositionY;
     public int hp = 100;
     public boolean canPlay = false;
     public boolean finishMove = false;

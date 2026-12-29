@@ -2,7 +2,6 @@ package me.adamix.platformer;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -10,15 +9,16 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
-import com.badlogic.gdx.utils.IntIntMap;
+import me.adamix.platformer.Attacks.S1GA;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class Hrac extends Entity{
     public ArrayList<Abilities> listSchopnosti;
     public ArrayList<Abilities> unlockAbilities;
     public Abilities activeAbilitie;
+
+    public str actualMouseGrid;
 
 
     public Hrac(ShapeRenderer shape, float positionX, float positionY, int vyska, int sirka, World world, int WORLDSIZE, OrthographicCamera camera, Movement movement, SpriteBatch batch) {
@@ -32,21 +32,24 @@ public class Hrac extends Entity{
     }
 
     public void creat(){
-        listSchopnosti.add(new Abilities(50, 1, false, 1, batch));
-        listSchopnosti.add(new Abilities(100,8,true,1, batch));
+        listSchopnosti.add(new S1GA(50, 1, 1, batch,this));
+        //listSchopnosti.add(new Abilities(100,8,1, batch, this));
         //TODO tohle odstranit potom
         unlockAbilities = listSchopnosti;
        spriteSheet = new Texture("KV_animated.png");
         nacteniBaseAnimace();
+        actualMouseGrid = new str();
 
     }
 
-     Str zmacknutiMysi(){
+     str zmacknutiMysi(){
+        Vector3 world = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+         int gridX = (int) Math.floor(world.x / squere_sirka);
+         int gridY = (int) Math.floor(world.y / squere_vyska);
+         actualMouseGrid.x = gridX;
+         actualMouseGrid.y = gridY;
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            Vector3 world = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
-            int gridX = (int) Math.floor(world.x / squere_sirka);
-            int gridY = (int) Math.floor(world.y / squere_vyska);
-            Str str = new Str();
+            str str = new str();
             str.x = gridX;
             str.y = gridY;
             return str;
@@ -63,8 +66,8 @@ public class Hrac extends Entity{
 
     void playerLoop(){
         if (!canPlay) return;
-        Str str = zmacknutiMysi();
-        //System.out.println("ActiveAbillities = " + activeAbilitie);
+        str str = zmacknutiMysi();
+        System.out.println("ActiveAbillities = " + activeAbilitie);
 
         if (activeAbilitie == null){
             if (str == null) {
@@ -78,11 +81,11 @@ public class Hrac extends Entity{
             }
         }
         if (str == null) {
-            zvyrazneniCtvercu(activeAbilitie.range, Color.RED);
+            activeAbilitie.drawRange();
             finishMove = true;
             return;
         }
-        atack(activeAbilitie, str);
+        activeAbilitie.attack(playerGridPositionX, playerGridPositionY,str);
     }
 
     @Override
@@ -101,11 +104,13 @@ public class Hrac extends Entity{
     void zvyrazneniCtvercu(int velikostVykresleniemrizky, Color color){
         shapeRenderer.setProjectionMatrix(camera.combined);
         for (int i = 0; i < movement.listPoli.size(); i++) {
-            Str str = movement.listPoli.get(i);
+            str str = movement.listPoli.get(i);
             if (movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, str.x,  str.y, false) <= velikostVykresleniemrizky && !moving && canPlay){
                 shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
                 shapeRenderer.setColor(color);
                 shapeRenderer.rect(str.x * squere_sirka, str.y  * squere_vyska, squere_sirka , squere_vyska);
+                //shapeRenderer.setColor(Color.RED);
+               // shapeRenderer.rect(actualMouseGrid.x * squere_sirka, actualMouseGrid.y * squere_vyska, squere_sirka,squere_vyska);
                 shapeRenderer.end();
             }
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
@@ -126,10 +131,10 @@ public class Hrac extends Entity{
 
 
     public void pohyb(int gridX, int gridY) {
-        Str str = new Str();
+        str str = new str();
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
-        Str str1 = new Str();
+        str str1 = new str();
         str1.x = gridX;
         str1.y = gridY;
         if (!movement.map.containsKey(str1)) return;
@@ -156,12 +161,12 @@ public class Hrac extends Entity{
 
     // je lepsi davat moznost utocit u plosnych utoku i do boku a ma byt normalni utok schopen zasahnout jen do + a nebo je lepsi aby mohl zasahnout i [1,1] atd, idk vyresim pozdeji
     // zatim to bude jen do + ono to aby ale nemuselo byt tezke fixnout tam mi vlastne staci upravit vlastne cely szstem takze kaslu na to
-    public void atack(Abilities active, Str Target){
+    public void atack(Abilities active, str Target){
         if (!finishMove) return;
         // TODO: neefektivni asi lagy idk
         if (active.plosnyDamage && movement.zjisteniVzdalenosti(Target.x, Target.y, playerGridPositionX, playerGridPositionY, false) <= active.range){
             for (var polozka : movement.map.entrySet()) {
-                Str key = polozka.getKey();
+                str key = polozka.getKey();
                 Entity entity = polozka.getValue();
                 int vzdalenost = movement.zjisteniVzdalenosti(playerGridPositionX, playerGridPositionY, key.x, key.y, false);
                 if (entity != null){
@@ -171,7 +176,6 @@ public class Hrac extends Entity{
                 }
 
             }
-
             afterAttack();
             return;
         }

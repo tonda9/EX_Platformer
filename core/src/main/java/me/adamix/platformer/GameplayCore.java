@@ -1,6 +1,5 @@
 package me.adamix.platformer;
 
-import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -100,10 +99,10 @@ public class GameplayCore {
             int rawGridY = random.nextInt(-7 + hrac.playerGridPositionY, 7 + hrac.playerGridPositionY);
         int GridX = (int) ((rawGridX * movement.squere_sirka) + movement.squere_sirka / 2);
         int GridY = (int) ((rawGridY * movement.squere_vyska) + movement.squere_vyska / 2);
-        Str str1 = new Str();
+        str str1 = new str();
         str1.x = rawGridX;
         str1.y = rawGridY;
-        Str str = new Str();
+        str str = new str();
         str.x = GridX;
         str.y = GridY;
             System.out.println(movement.map.get(str));
@@ -125,7 +124,7 @@ public class GameplayCore {
             Entity entity = listEnemyEntit.get(i);
             if (entity.hp <= 0) {
                 listEnemyEntit.remove(entity);
-                Str str = new Str();
+                str str = new str();
                 str.x = entity.playerGridPositionX;
                 str.y = entity.playerGridPositionY;
                 movement.map.put(str, null);

@@ -1,11 +1,9 @@
 package me.adamix.platformer;
 
-import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
 
 import java.util.ArrayList;
@@ -43,7 +41,7 @@ public class Enemy extends Entity {
             return;
         }
 
-        ArrayList<Str> cesta = A(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY);
+        ArrayList<str> cesta = A(playerGridPositionX, playerGridPositionY, hrac.playerGridPositionX, hrac.playerGridPositionY);
         if (cesta.size() <= 1) {
             canPlay = false;
             finishMove = true;
@@ -52,15 +50,15 @@ public class Enemy extends Entity {
         }
         if (cesta.size() <= MAXmuvement && !moving) {
             cesta.removeLast();
-            Str str = cesta.getLast();
+            str str = cesta.getLast();
             // System.out.println("ds");
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
 
         } else if (!moving) {
-            System.out.println("uvu");
-            Str str = cesta.get(MAXmuvement - 1);
+            //System.out.println("uvu");
+            str str = cesta.get(MAXmuvement - 1);
             targetX = str.x * squere_sirka + squere_sirka / 2f;
             targetY = str.y * squere_vyska + squere_vyska / 2f;
             movement.map.put(str, this);
@@ -72,7 +70,7 @@ public class Enemy extends Entity {
             POmocPLSnezvladamTo = 0;
         }
         if (!moving) {
-        Str str = new Str();
+        str str = new str();
         str.x = playerGridPositionX;
         str.y = playerGridPositionY;
         movement.map.put(str, null);
@@ -80,24 +78,24 @@ public class Enemy extends Entity {
         moving = true;
     }
 
-    public ArrayList<Str> A(int ActualgridX, int ActualGridY, int targetGridX, int targetGridy) {
+    public ArrayList<str> A(int ActualgridX, int ActualGridY, int targetGridX, int targetGridy) {
 
-        ArrayList<Str> finalSouradnice = new ArrayList<>();
-        ArrayList<Str> visited = new ArrayList<>();
-        HashMap<Str, Integer> mapa = new HashMap<>();
-        Str start = new Str();
+        ArrayList<str> finalSouradnice = new ArrayList<>();
+        ArrayList<str> visited = new ArrayList<>();
+        HashMap<str, Integer> mapa = new HashMap<>();
+        str start = new str();
         start.x = ActualgridX;
         start.y = ActualGridY;
         mapa.put(start, 0);
-        Str previos = start;
+        str previos = start;
 
         while (ActualgridX != targetGridX || ActualGridY != targetGridy) {
             ArrayList<Integer> ceny = new ArrayList<>();
-            ArrayList<Str> pozice = new ArrayList<>();
+            ArrayList<str> pozice = new ArrayList<>();
             int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
             for (int[] ints : smery) {
-                Str str = new Str();
+                str str = new str();
                 str.x = ActualgridX + ints[0];
                 str.y = ActualGridY + ints[1];
                 if (movement.map.containsKey(str)) {
@@ -142,7 +140,7 @@ public class Enemy extends Entity {
                 hrac.hp -= dammage;
                 int[][] smery = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
                 for (int[] ints : smery) {
-                    Str str = new Str();
+                    str str = new str();
                     str.x = playerGridPositionX + ints[0];
                     str.y = playerGridPositionY + ints[1];
                     if (movement.map.get(str) != null) {
